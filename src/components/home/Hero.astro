@@ -72,14 +72,18 @@ const [antes, depois] = temDestaque ? hero.titulo.split(hero.tituloDestaque) : [
     -webkit-mask-image: radial-gradient(ellipse 70% 80% at 70% 35%, #000 20%, transparent 78%);
   }
 
+  /*
+   * Luzes ancoradas no topo com medidas fixas: em porcentagem elas se
+   * moveriam quando a altura da seção muda durante a carga (CLS).
+   */
   .hero__luz-1 {
-    top: -30%;
-    right: -15%;
+    top: -18rem;
+    right: -12rem;
   }
 
   .hero__luz-2 {
-    bottom: -45%;
-    left: -20%;
+    top: 22rem;
+    left: -20rem;
   }
 
   .hero__inner {
