@@ -1,24 +1,42 @@
 /**
  * Dados centrais da empresa.
  * Altere aqui e o site inteiro se atualiza (cabeçalho, rodapé, contato,
- * políticas de privacidade, SEO e JSON-LD).
+ * políticas de privacidade, SEO, JSON-LD, sitemap e robots.txt).
+ *
+ * Os campos de cima são a base; os de baixo são montados a partir deles.
  */
 
+// ---------- Base (edite estes) ----------
+const marca = 'Castilho Tech';
+const tagline = 'Soluções Digitais';
+const cidade = 'Leopoldina';
+const uf = 'MG';
+const dominio = 'castilhotech.dev.br';
+
 const whatsappNumero = '5532999669302';
-const whatsappMensagem = 'Olá! Vim pelo site e gostaria de um orçamento.';
+const whatsappMensagem =
+  'Olá! Vim pelo site da Castilho Tech e gostaria de um orçamento. Preciso de ajuda com: ';
+
+// ---------- Montados a partir da base ----------
+const url = `https://${dominio}`;
+const cidadeUf = `${cidade}/${uf}`;
 
 export const site = {
-  marca: 'Castilho Tech',
-  marcaCompleta: 'Castilho Tech · Soluções Digitais',
-  tagline: 'Soluções Digitais',
+  marca,
+  tagline,
+  marcaCompleta: `${marca} · ${tagline}`,
   razaoSocial: 'Castilho Tech Soluções Digitais LTDA',
   cnpj: '68.552.491/0001-17',
-  cidade: 'Leopoldina',
-  uf: 'MG',
-  cidadeUf: 'Leopoldina/MG',
+  cidade,
+  uf,
+  cidadeUf,
   pais: 'BR',
-  url: 'https://castilhotech.dev.br',
-  email: 'contato@castilhotech.dev.br',
+  dominio,
+  url,
+  email: `contato@${dominio}`,
+
+  /** Frase curta usada no rodapé e no texto alternativo da imagem de compartilhamento. */
+  resumo: 'Sistemas, sites e automações sob medida para pequenas e médias empresas.',
 
   instagram: {
     usuario: '@castilho_digital',
@@ -38,10 +56,12 @@ export const site = {
   },
 
   seo: {
-    tituloPadrao: 'Castilho Tech · Soluções Digitais',
-    descricaoPadrao:
-      'A Castilho Tech cria sistemas de gestão, sites e automações sob medida para pequenas e médias empresas organizarem a gestão, economizarem tempo e venderem mais.',
+    /** Título da página inicial (aba do navegador e link no Google). Até ~60 caracteres. */
+    tituloPadrao: `${marca} · Sistemas, sites e automações | ${cidadeUf}`,
+    /** Descrição padrão no Google. Até ~155 caracteres. */
+    descricaoPadrao: `Sistemas de gestão, sites e automações sob medida para pequenas e médias empresas. ${marca}, de ${cidadeUf}. Solicite um orçamento pelo WhatsApp.`,
     imagemOg: '/og-image.png',
+    imagemOgAlt: `${marca} · ${tagline}: sistemas, sites e automações sob medida`,
   },
 } as const;
 
@@ -49,8 +69,7 @@ export const site = {
 export const navegacao = [
   { rotulo: 'Soluções', href: '/#solucoes' },
   { rotulo: 'Produtos', href: '/#produtos' },
+  { rotulo: 'Projetos', href: '/#projetos' },
   { rotulo: 'Como trabalhamos', href: '/#como-trabalhamos' },
   { rotulo: 'Contato', href: '/#contato' },
 ] as const;
-
-export type Site = typeof site;

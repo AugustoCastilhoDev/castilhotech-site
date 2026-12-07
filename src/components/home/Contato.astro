@@ -1,23 +1,21 @@
 ---
 import Icon from '../Icon.astro';
+import SectionHeader from '../SectionHeader.astro';
 import { site } from '../../config/site';
+import { secoes } from '../../data/textos';
+
+const t = secoes.contato;
 ---
 
-<section id="contato" class="section theme-light theme-light--alt" aria-labelledby="contato-titulo">
+<section id="contato" class="section theme-dark" aria-labelledby="contato-titulo">
   <div class="container">
-    <header class="section-header section-header--center">
-      <span class="eyebrow">Contato</span>
-      <h2 id="contato-titulo" class="section-title">Fale com a Castilho Tech</h2>
-      <p class="section-lead">
-        O jeito mais rápido é pelo WhatsApp. Se preferir, mande um e-mail.
-      </p>
-    </header>
+    <SectionHeader id="contato-titulo" num="07" eyebrow={t.eyebrow} titulo={t.titulo} lead={t.lead} center />
 
     <ul class="contatos" role="list">
       <li>
-        <a class="contato" href={site.whatsapp.link} target="_blank" rel="noopener">
-          <span class="contato__icon"><Icon name="whatsapp" size={26} /></span>
-          <span class="contato__label">WhatsApp</span>
+        <a class="contato contato--destaque card" href={site.whatsapp.link} target="_blank" rel="noopener">
+          <span class="icon-box"><Icon name="whatsapp" size={24} /></span>
+          <span class="contato__label rotulo">WhatsApp · resposta mais rápida</span>
           <span class="contato__valor">{site.whatsapp.exibicao}</span>
           <span class="contato__acao">
             {site.cta.principal}
@@ -27,9 +25,9 @@ import { site } from '../../config/site';
         </a>
       </li>
       <li>
-        <a class="contato" href={`mailto:${site.email}`}>
-          <span class="contato__icon"><Icon name="mail" size={26} /></span>
-          <span class="contato__label">E-mail</span>
+        <a class="contato card" href={`mailto:${site.email}`}>
+          <span class="icon-box"><Icon name="mail" size={24} /></span>
+          <span class="contato__label rotulo">E-mail</span>
           <span class="contato__valor">{site.email}</span>
           <span class="contato__acao">
             Enviar e-mail
@@ -38,12 +36,16 @@ import { site } from '../../config/site';
         </a>
       </li>
       <li>
-        <div class="contato contato--estatico">
-          <span class="contato__icon"><Icon name="pin" size={26} /></span>
-          <span class="contato__label">Cidade</span>
-          <span class="contato__valor">{site.cidadeUf}</span>
-          <span class="contato__acao contato__acao--info">Sede da Castilho Tech</span>
-        </div>
+        <a class="contato card" href={site.instagram.link} target="_blank" rel="noopener">
+          <span class="icon-box"><Icon name="instagram" size={24} /></span>
+          <span class="contato__label rotulo">Instagram</span>
+          <span class="contato__valor">{site.instagram.usuario}</span>
+          <span class="contato__acao">
+            Seguir no Instagram
+            <Icon name="arrowRight" size={16} />
+          </span>
+          {' '}<span class="sr-only">(abre em nova aba)</span>
+        </a>
       </li>
     </ul>
   </div>
@@ -51,46 +53,41 @@ import { site } from '../../config/site';
 
 <style>
   .contatos {
-    list-style: none;
-    padding: 0;
     display: grid;
     gap: var(--space-4);
     max-width: 68rem;
     margin-inline: auto;
   }
 
+  .contatos > li {
+    display: flex;
+  }
+
   .contato {
-    height: 100%;
+    flex: 1;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: var(--space-1);
     padding: var(--space-5);
-    background: var(--c-bg-light);
-    border: 1px solid var(--c-border);
-    border-radius: var(--radius-lg);
     text-decoration: none;
-    color: var(--c-text-on-light);
-    transition:
-      border-color var(--dur) var(--ease),
-      transform var(--dur) var(--ease);
+    color: var(--c-text-on-dark);
   }
 
   a.contato:hover {
-    border-color: var(--c-accent);
     transform: translateY(-2px);
   }
 
-  .contato__icon {
-    color: var(--c-accent);
+  .contato--destaque {
+    border-color: rgb(46 230 166 / 0.45);
+    background: linear-gradient(180deg, rgb(46 230 166 / 0.07), transparent 60%), var(--c-surface);
+  }
+
+  .contato :global(.icon-box) {
     margin-bottom: var(--space-3);
   }
 
   .contato__label {
-    font-family: var(--font-mono);
-    font-size: var(--fs-xs);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
     color: var(--c-muted);
   }
 
@@ -110,11 +107,6 @@ import { site } from '../../config/site';
     font-size: var(--fs-sm);
     font-weight: 600;
     color: var(--c-accent);
-  }
-
-  .contato__acao--info {
-    font-weight: 500;
-    color: var(--c-muted);
   }
 
   @media (min-width: 48rem) {

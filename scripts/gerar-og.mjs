@@ -17,12 +17,16 @@ const browser = await puppeteer.launch({
   executablePath: chrome,
   args: ['--allow-file-access-from-files'],
 });
-const page = await browser.newPage();
-await page.setViewport({ width: 1200, height: 630, deviceScaleFactor: 1 });
-await page.goto(pathToFileURL(path.join(raiz, 'scripts/og-image.html')).href, {
-  waitUntil: 'networkidle0',
-});
-await page.evaluate(() => document.fonts.ready);
-await page.screenshot({ path: path.join(raiz, 'public/og-image.png') });
-await browser.close();
+try {
+  const page = await browser.newPage();
+  await page.setViewport({ width: 1200, height: 630, deviceScaleFactor: 1 });
+  await page.goto(pathToFileURL(path.join(raiz, 'scripts/og-image.html')).href, {
+    waitUntil: 'networkidle0',
+  });
+  await page.evaluate(() => document.fonts.ready);
+  await page.screenshot({ path: path.join(raiz, 'public/og-image.png') });
+} finally {
+  // Fecha o Chrome mesmo se algo der errado, para não deixar processo aberto
+  await browser.close();
+}
 console.log('public/og-image.png gerado.');

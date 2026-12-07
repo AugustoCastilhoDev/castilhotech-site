@@ -1,103 +1,101 @@
 ---
 import Icon from '../Icon.astro';
+import SectionHeader from '../SectionHeader.astro';
+import WhatsAppButton from '../WhatsAppButton.astro';
+import { passos } from '../../data/passos';
+import { secoes } from '../../data/textos';
 
-const passos = [
-  {
-    icone: 'chat',
-    titulo: 'Conversa inicial',
-    texto:
-      'Você conta como a empresa funciona hoje e o que está tomando tempo. O objetivo é entender o problema antes de falar em solução.',
-  },
-  {
-    icone: 'document',
-    titulo: 'Proposta clara',
-    texto:
-      'Você recebe por escrito o que será feito, o prazo e o valor, em linguagem simples e sem termos técnicos.',
-  },
-  {
-    icone: 'layers',
-    titulo: 'Desenvolvimento com entregas parciais',
-    texto:
-      'O projeto avança em etapas. Você acompanha, testa e ajusta o rumo antes da versão final.',
-  },
-  {
-    icone: 'support',
-    titulo: 'Entrega, treinamento e suporte',
-    texto:
-      'Tudo no ar, com treinamento para quem vai usar e suporte depois da entrega.',
-  },
-] as const;
+const t = secoes.comoTrabalhamos;
 ---
 
 <section id="como-trabalhamos" class="section theme-dark" aria-labelledby="como-titulo">
   <div class="container">
-    <header class="section-header">
-      <span class="eyebrow">Como trabalhamos</span>
-      <h2 id="como-titulo" class="section-title">Do primeiro contato à solução funcionando</h2>
-      <p class="section-lead">
-        Um processo simples, em quatro passos, para você saber o que esperar em cada momento.
-      </p>
-    </header>
+    <SectionHeader id="como-titulo" num="04" eyebrow={t.eyebrow} titulo={t.titulo} lead={t.lead} />
 
     <ol class="passos" role="list">
       {
         passos.map((p, i) => (
           <li class="passo">
-            <div class="passo__top">
+            <div class="passo__marcador" aria-hidden="true">
               <span class="passo__num">{String(i + 1).padStart(2, '0')}</span>
-              <span class="passo__icon">
-                <Icon name={p.icone} size={24} />
-              </span>
+              <span class="passo__linha" />
             </div>
-            <h3 class="passo__titulo">{p.titulo}</h3>
-            <p class="passo__texto">{p.texto}</p>
+            <div class="passo__card card">
+              <span class="passo__icon">
+                <Icon name={p.icone} size={22} />
+              </span>
+              <h3 class="passo__titulo">{p.titulo}</h3>
+              <p class="passo__texto">{p.texto}</p>
+            </div>
           </li>
         ))
       }
     </ol>
+
+    <div class="section-cta">
+      <p>{t.chamada}</p>
+      <WhatsAppButton />
+    </div>
   </div>
 </section>
 
 <style>
   .passos {
-    list-style: none;
-    padding: 0;
     display: grid;
-    gap: var(--space-4);
-    counter-reset: passo;
+    gap: var(--space-5);
   }
 
   .passo {
-    position: relative;
-    padding: var(--space-5);
-    background: var(--c-surface-dark);
-    border: 1px solid var(--c-border-dark);
-    border-radius: var(--radius-lg);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-4);
   }
 
-  .passo__top {
+  /* Celular: linha do tempo vertical à esquerda */
+  .passo__marcador {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: space-between;
+    gap: var(--space-2);
   }
 
   .passo__num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
     font-family: var(--font-mono);
-    font-size: var(--fs-lg);
-    font-weight: 500;
-    background: var(--gradient-brand);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--c-green);
+    border: 1px solid rgb(46 230 166 / 0.45);
+    border-radius: var(--radius);
+    background: var(--c-green-soft);
+  }
+
+  .passo__linha {
+    flex: 1;
+    width: 0;
+    border-left: 1px dashed rgb(46 230 166 / 0.35);
+  }
+
+  .passo:last-child .passo__linha {
+    display: none;
+  }
+
+  .passo__card {
+    padding: var(--space-5);
   }
 
   .passo__icon {
-    color: var(--c-text-on-dark-muted);
+    display: inline-flex;
+    color: var(--c-blue);
   }
 
   .passo__titulo {
     font-size: var(--fs-lg);
-    margin-top: var(--space-5);
+    margin-top: var(--space-3);
   }
 
   .passo__texto {
@@ -106,26 +104,40 @@ const passos = [
     font-size: var(--fs-sm);
   }
 
-  @media (min-width: 40rem) {
-    .passos {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
+  /* Desktop: linha do tempo horizontal, números em cima dos cards */
   @media (min-width: 64rem) {
     .passos {
       grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-4);
     }
 
-    /* linha de conexão entre os passos */
-    .passo:not(:last-child)::after {
-      content: '';
-      position: absolute;
-      top: calc(var(--space-5) + 0.85rem);
-      right: calc(-1 * var(--space-4));
-      width: var(--space-4);
-      height: 1px;
-      background: var(--c-border-dark);
+    .passo {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto 1fr;
+    }
+
+    .passo__marcador {
+      flex-direction: row;
+      gap: var(--space-3);
+    }
+
+    .passo__linha {
+      flex: 1;
+      height: 0;
+      width: auto;
+      border-left: 0;
+      border-top: 1px dashed rgb(46 230 166 / 0.35);
+      margin-right: calc(-1 * var(--space-4));
+    }
+
+    .passo:last-child .passo__linha {
+      display: block;
+      visibility: hidden;
+    }
+
+    .passo__titulo {
+      text-wrap: wrap;
+      min-height: 2.3em;
     }
   }
 </style>

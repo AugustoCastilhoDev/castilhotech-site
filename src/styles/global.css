@@ -32,6 +32,7 @@ html {
 
 body {
   min-height: 100vh;
+  min-height: 100svh;
   font-family: var(--font-body);
   font-size: var(--fs-base);
   line-height: 1.65;
@@ -76,6 +77,13 @@ p {
 
 a {
   color: inherit;
+}
+
+/* Listas marcadas como lista só para leitores de tela: sem marcador nem recuo */
+ul[role='list'],
+ol[role='list'] {
+  list-style: none;
+  padding: 0;
 }
 
 /* ---------- Foco visível ---------- */
@@ -166,6 +174,40 @@ a {
   --c-border: var(--c-border-light);
 }
 
+.theme-dark.theme-dark--alt {
+  background: var(--c-surface-dark);
+  --c-surface: var(--c-bg-dark);
+}
+
+/* Seções escuras seguidas ganham uma linha fina de separação */
+.theme-dark + .theme-dark {
+  border-top: 1px solid var(--c-border-dark);
+}
+
+/*
+ * Fundo em grade (estilo planta técnica). Fica num pseudo-elemento com
+ * máscara, para sumir nas bordas e não competir com o texto.
+ */
+.bg-grid {
+  position: relative;
+  isolation: isolate;
+}
+
+.bg-grid::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(var(--c-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--c-grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  background-position: center top;
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 0%, #000 20%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 0%, #000 20%, transparent 80%);
+  pointer-events: none;
+}
+
 .theme-light.theme-light--alt {
   background: var(--c-surface-light);
   --c-surface: var(--c-bg-light);
@@ -173,13 +215,162 @@ a {
 
 /* ---------- Tipografia utilitária ---------- */
 .eyebrow {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--c-accent);
+}
+
+/* Traço curto antes do rótulo */
+.eyebrow::before {
+  content: '';
+  width: 1.5rem;
+  height: 1px;
+  background: currentColor;
+}
+
+/* Número da seção ("01", "02"...) dentro do rótulo */
+.eyebrow__num {
+  color: var(--c-muted);
+}
+
+.section-header--center .eyebrow {
+  justify-content: center;
+}
+
+/* Rótulo pequeno em fonte mono (cabeçalhos de rodapé, categorias, selos) */
+.rotulo {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/*
+ * Card base: superfície, borda e raio do tema da seção, com cantoneiras
+ * verdes (canto superior esquerdo e inferior direito) e brilho ao passar
+ * o mouse. As cantoneiras usam ::before/::after; não use esses dois
+ * pseudo-elementos em quem tem .card.
+ */
+.card {
+  position: relative;
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-lg);
+  transition:
+    border-color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
+}
+
+.card::before,
+.card::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 0 solid var(--c-accent);
+  opacity: 0.7;
+  pointer-events: none;
+  transition: opacity var(--dur) var(--ease);
+}
+
+.card::before {
+  top: -1px;
+  left: -1px;
+  border-top-width: 2px;
+  border-left-width: 2px;
+  border-top-left-radius: var(--radius-lg);
+}
+
+.card::after {
+  right: -1px;
+  bottom: -1px;
+  border-right-width: 2px;
+  border-bottom-width: 2px;
+  border-bottom-right-radius: var(--radius-lg);
+}
+
+.theme-dark .card--interativo:hover,
+.theme-dark a.card:hover {
+  border-color: var(--c-border-dark-hover);
+  box-shadow:
+    0 0 0 1px rgb(46 230 166 / 0.08),
+    0 12px 40px -12px rgb(46 230 166 / 0.18);
+}
+
+.card--interativo:hover::before,
+.card--interativo:hover::after,
+a.card:hover::before,
+a.card:hover::after {
+  opacity: 1;
+}
+
+/* Quadrado de ícone dos cards */
+.icon-box {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius);
+  border: 1px solid rgb(46 230 166 / 0.25);
+  background: var(--c-green-soft);
+  color: var(--c-accent);
+}
+
+/* Ponto verde pulsante (indicador "online") */
+.pulse {
+  position: relative;
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--c-green);
+  box-shadow: 0 0 0 0 var(--c-green-glow);
+  animation: pulse 2s ease-out infinite;
+}
+
+@keyframes pulse {
+  70% {
+    box-shadow: 0 0 0 8px rgb(46 230 166 / 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgb(46 230 166 / 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse {
+    animation: none;
+  }
+}
+
+.theme-light .card {
+  box-shadow: var(--shadow-light);
+}
+
+/* Chamada no fim de uma seção (texto + botão de orçamento) */
+.section-cta {
+  margin-top: var(--space-7);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4) var(--space-5);
+  text-align: center;
+}
+
+.section-cta p {
+  font-size: var(--fs-lg);
+  font-weight: 500;
 }
 
 .section-title {
@@ -204,6 +395,7 @@ a {
 
 .section-header--center .section-lead {
   margin-inline: auto;
+  text-wrap: balance;
 }
 
 /* ---------- Botões ---------- */
@@ -226,6 +418,7 @@ a {
     background-color var(--dur) var(--ease),
     border-color var(--dur) var(--ease),
     color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease),
     transform var(--dur) var(--ease);
 }
 
@@ -244,7 +437,8 @@ a {
 }
 
 .btn--primary:hover {
-  background: #5cf0bd;
+  background: var(--c-green-hover);
+  box-shadow: 0 0 28px -4px var(--c-green-glow);
 }
 
 .theme-light .btn--primary {
@@ -253,7 +447,7 @@ a {
 }
 
 .theme-light .btn--primary:hover {
-  background: #0b6a4b;
+  background: var(--c-green-light-bg-hover);
 }
 
 /* Secundário: contorno */
@@ -265,7 +459,7 @@ a {
 
 /* Bordas com pelo menos 3:1 de contraste sobre o fundo (WCAG 1.4.11) */
 .theme-dark .btn--secondary {
-  border-color: rgb(238 242 247 / 0.4);
+  border-color: var(--c-border-btn-dark);
   color: var(--c-text-on-dark);
 }
 
@@ -275,7 +469,7 @@ a {
 }
 
 .theme-light .btn--secondary {
-  border-color: #7c8799;
+  border-color: var(--c-border-btn-light);
   color: var(--c-text-on-light);
 }
 

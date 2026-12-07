@@ -1,7 +1,7 @@
 ---
 import { site, navegacao } from '../config/site';
 import Icon from './Icon.astro';
-import logoEscuro from '../assets/brand/horizontal-fundo-escuro.svg?url';
+import logoEscuro from '../assets/brand/horizontal-fundo-escuro.svg';
 
 const ano = new Date().getFullYear();
 ---
@@ -11,15 +11,13 @@ const ano = new Date().getFullYear();
     <div class="site-footer__top">
       <div class="site-footer__brand">
         <a href="/" class="site-footer__logo" aria-label={`${site.marca} — página inicial`}>
-          <img src={logoEscuro} alt="" width="410" height="97" loading="lazy" />
+          <img src={logoEscuro.src} alt="" width={logoEscuro.width} height={logoEscuro.height} loading="lazy" />
         </a>
-        <p class="site-footer__tagline">
-          Sistemas, sites e automações sob medida para pequenas e médias empresas.
-        </p>
+        <p class="site-footer__tagline">{site.resumo}</p>
       </div>
 
-      <nav class="site-footer__col" aria-label="Links rápidos">
-        <h2 class="site-footer__heading">Navegação</h2>
+      <nav class="site-footer__col" aria-labelledby="rodape-navegacao">
+        <h2 id="rodape-navegacao" class="site-footer__heading rotulo">Navegação</h2>
         <ul role="list">
           {
             navegacao.map((item) => (
@@ -28,12 +26,11 @@ const ano = new Date().getFullYear();
               </li>
             ))
           }
-          <li><a href="/privacidade/">Política de Privacidade</a></li>
         </ul>
       </nav>
 
       <div class="site-footer__col">
-        <h2 class="site-footer__heading">Fale conosco</h2>
+        <h2 class="site-footer__heading rotulo">Fale conosco</h2>
         <ul role="list">
           <li>
             <a href={site.whatsapp.link} target="_blank" rel="noopener">
@@ -54,10 +51,6 @@ const ano = new Date().getFullYear();
               {site.instagram.usuario}
               {' '}<span class="sr-only">(Instagram, abre em nova aba)</span>
             </a>
-          </li>
-          <li class="site-footer__city">
-            <Icon name="pin" size={18} />
-            {site.cidadeUf}
           </li>
         </ul>
       </div>
@@ -104,28 +97,20 @@ const ano = new Date().getFullYear();
   }
 
   .site-footer__heading {
-    font-family: var(--font-mono);
-    font-size: var(--fs-xs);
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
     color: var(--c-green);
     margin-bottom: var(--space-4);
   }
 
   .site-footer ul {
-    list-style: none;
-    padding: 0;
     display: grid;
     gap: var(--space-1);
   }
 
-  .site-footer__col a,
-  .site-footer__city {
+  .site-footer__col a {
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
-    min-height: 40px;
+    min-height: 44px;
     color: var(--c-text-on-dark-muted);
     text-decoration: none;
     overflow-wrap: anywhere;
@@ -147,6 +132,9 @@ const ano = new Date().getFullYear();
   }
 
   .site-footer__bottom a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     color: var(--c-text-on-dark-muted);
     text-underline-offset: 3px;
   }
@@ -164,6 +152,7 @@ const ano = new Date().getFullYear();
       flex-direction: row;
       justify-content: space-between;
       flex-wrap: wrap;
+      align-items: center;
     }
   }
 </style>

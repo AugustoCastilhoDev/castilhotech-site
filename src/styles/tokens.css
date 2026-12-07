@@ -3,11 +3,9 @@
  * Cores, tipografia, espaçamentos e raios usados em todo o site.
  */
 :root {
-  /* Paleta — fundo escuro */
+  /* Paleta oficial — fundo escuro */
   --c-bg-dark: #070b14;
   --c-surface-dark: #0d1422;
-  --c-surface-dark-2: #121b2d;
-  --c-border-dark: #1e2a40;
 
   /* Paleta — marca (para fundo escuro) */
   --c-green: #2ee6a6;
@@ -17,16 +15,34 @@
   --c-green-light-bg: #0e7f5a;
   --c-blue-light-bg: #1d4ed8;
 
-  /* Paleta — fundo claro */
+  /* Texto (paleta oficial) */
+  --c-text-on-dark: #eef2f7;
+  --c-text-on-light: #0b1220;
+  --c-text-on-light-muted: #4a5568;
+
+  /*
+   * Neutros de apoio da interface (fora da paleta principal, aprovados para o
+   * site). Use estes em vez de criar novos tons.
+   */
   --c-bg-light: #ffffff;
   --c-surface-light: #f4f6fa;
   --c-border-light: #dfe4ec;
+  --c-surface-dark-2: #121b2d;
+  --c-border-dark: #1e2a40;
+  --c-text-on-dark-muted: #a7b1c2; /* texto secundário em fundo escuro (~9:1) */
 
-  /* Texto */
-  --c-text-on-dark: #eef2f7;
-  --c-text-on-dark-muted: #a7b1c2;
-  --c-text-on-light: #0b1220;
-  --c-text-on-light-muted: #4a5568;
+  /* Estados e variações, derivados da paleta */
+  --c-green-hover: color-mix(in srgb, var(--c-green) 82%, white);
+  --c-green-light-bg-hover: color-mix(in srgb, var(--c-green-light-bg) 85%, black);
+  --c-border-dark-hover: color-mix(in srgb, var(--c-blue) 30%, var(--c-border-dark));
+  --c-header-bg: rgb(7 11 20 / 0.97); /* --c-bg-dark quase opaco, sob o desfoque */
+  --c-border-btn-dark: rgb(238 242 247 / 0.4); /* borda de botão secundário (>= 3:1) */
+  --c-border-btn-light: #7c8799; /* borda de botão secundário (>= 3:1) */
+  --c-placeholder-icon: #9aa5b6;
+  --c-grid-line: rgb(59 156 255 / 0.07); /* linhas do fundo em grade */
+  --c-green-glow: rgb(46 230 166 / 0.35); /* brilho de botões e marcadores */
+  --c-green-soft: rgb(46 230 166 / 0.1); /* fundo de ícones e selos */
+  --c-blue-soft: rgb(59 156 255 / 0.1);
 
   /* Degradê da marca (usar com moderação) */
   --gradient-brand: linear-gradient(135deg, var(--c-green) 0%, var(--c-blue) 100%);
@@ -63,9 +79,9 @@
   --header-h: 4.5rem;
 
   /* Raios e sombras */
-  --radius-sm: 6px;
-  --radius: 12px;
-  --radius-lg: 18px;
+  --radius-sm: 4px;
+  --radius: 8px;
+  --radius-lg: 12px;
   --shadow-light: 0 1px 2px rgb(11 18 32 / 0.06), 0 8px 24px rgb(11 18 32 / 0.06);
 
   /* Movimento */

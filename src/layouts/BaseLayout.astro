@@ -1,7 +1,6 @@
 ---
-import '@fontsource-variable/inter';
-import '@fontsource-variable/space-grotesk';
-import '@fontsource-variable/jetbrains-mono';
+// Só o subconjunto latin das fontes (português), em vez de todos os alfabetos.
+import '../styles/fonts.css';
 import '../styles/global.css';
 // Arquivos latin das fontes do título e do texto, pré-carregados para o
 // título não mudar de quebra de linha quando a fonte final chega (CLS).
@@ -21,6 +20,8 @@ interface Props {
   image?: string;
   /** true para páginas que não devem aparecer no Google (ex.: 404). */
   noindex?: boolean;
+  /** Texto alternativo da imagem de compartilhamento (se trocar a imagem). */
+  imageAlt?: string;
   /** Dados estruturados (JSON-LD) extras desta página. */
   jsonLd?: Record<string, unknown>;
 }
@@ -29,13 +30,18 @@ const {
   title,
   description = site.seo.descricaoPadrao,
   image = site.seo.imagemOg,
+  imageAlt = site.seo.imagemOgAlt,
   noindex = false,
   jsonLd,
 } = Astro.props;
 
+const imagemPadrao = image === site.seo.imagemOg;
+
 const fullTitle = title ? `${title} · ${site.marca}` : site.seo.tituloPadrao;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const imageUrl = new URL(image, site.url).href;
+// "<" escapado para o JSON nunca fechar a tag <script> por acidente
+const jsonLdTexto = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : '';
 ---
 
 <!doctype html>
@@ -48,11 +54,12 @@ const imageUrl = new URL(image, site.url).href;
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={canonical} />}
-    <meta name="theme-color" content="#070B14" />
+    <meta name="theme-color" content="#070B14" /><!-- mesmo valor de --c-bg-dark -->
 
-    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
     <!-- Open Graph -->
@@ -61,20 +68,27 @@ const imageUrl = new URL(image, site.url).href;
     <meta property="og:site_name" content={site.marcaCompleta} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    {!noindex && <meta property="og:url" content={canonical} />}
     <meta property="og:image" content={imageUrl} />
-    <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={`${site.marcaCompleta}: sistemas, sites e automações sob medida`} />
+    {
+      imagemPadrao && (
+        <>
+          <meta property="og:image:type" content="image/png" />
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
+        </>
+      )
+    }
+    <meta property="og:image:alt" content={imageAlt} />
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={imageUrl} />
+    <meta name="twitter:image:alt" content={imageAlt} />
 
-    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    {jsonLd && <script type="application/ld+json" set:html={jsonLdTexto} />}
 
     <slot name="head" />
   </head>

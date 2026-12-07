@@ -11,38 +11,55 @@ import ChamadaFinal from '../components/home/ChamadaFinal.astro';
 import Contato from '../components/home/Contato.astro';
 import { site } from '../config/site';
 
-// Dados estruturados para o Google (schema.org/Organization)
-const organizacao = {
+// Dados estruturados para o Google: a empresa (Organization) e o site (WebSite)
+const idOrganizacao = `${site.url}/#organizacao`;
+const dadosEstruturados = {
   '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: site.marca,
-  legalName: site.razaoSocial,
-  alternateName: site.marcaCompleta,
-  url: site.url,
-  logo: `${site.url}/logo.png`,
-  image: `${site.url}${site.seo.imagemOg}`,
-  description: site.seo.descricaoPadrao,
-  email: site.email,
-  telephone: site.whatsapp.telefoneInternacional,
-  taxID: site.cnpj,
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: site.cidade,
-    addressRegion: site.uf,
-    addressCountry: site.pais,
-  },
-  contactPoint: {
-    '@type': 'ContactPoint',
-    contactType: 'customer service',
-    telephone: site.whatsapp.telefoneInternacional,
-    email: site.email,
-    availableLanguage: 'Portuguese',
-  },
-  sameAs: [site.instagram.link],
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': idOrganizacao,
+      name: site.marca,
+      legalName: site.razaoSocial,
+      alternateName: site.marcaCompleta,
+      url: site.url,
+      logo: `${site.url}/logo.png`,
+      image: `${site.url}${site.seo.imagemOg}`,
+      description: site.seo.descricaoPadrao,
+      email: site.email,
+      telephone: site.whatsapp.telefoneInternacional,
+      taxID: site.cnpj,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: site.cidade,
+        addressRegion: site.uf,
+        addressCountry: site.pais,
+      },
+      // Sede em Leopoldina/MG, com atendimento a empresas de outras cidades
+      areaServed: { '@type': 'Country', name: 'Brasil' },
+      contactPoint: {
+        '@type': 'ContactPoint',
+        contactType: 'customer service',
+        telephone: site.whatsapp.telefoneInternacional,
+        email: site.email,
+        availableLanguage: 'Portuguese',
+        areaServed: 'BR',
+      },
+      sameAs: [site.instagram.link],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${site.url}/#site`,
+      url: site.url,
+      name: site.marcaCompleta,
+      inLanguage: 'pt-BR',
+      publisher: { '@id': idOrganizacao },
+    },
+  ],
 };
 ---
 
-<BaseLayout jsonLd={organizacao}>
+<BaseLayout jsonLd={dadosEstruturados}>
   <Hero />
   <Solucoes />
   <Produtos />

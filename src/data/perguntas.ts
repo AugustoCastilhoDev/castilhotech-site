@@ -30,6 +30,11 @@ export const perguntas: Pergunta[] = [
       'Todo projeto tem 30 dias de suporte depois da entrega, para dúvidas e ajustes. Nos serviços por assinatura, o suporte já está incluído no pacote.',
   },
   {
+    pergunta: 'Vocês atendem empresas de fora de Leopoldina?',
+    resposta:
+      'Sim. A Castilho Tech fica em Leopoldina/MG e atende empresas de outras cidades. O atendimento é feito pelo WhatsApp e por e-mail.',
+  },
+  {
     pergunta: 'Minha empresa é pequena. Faz sentido?',
     resposta:
       'Faz. A Castilho Tech trabalha com pequenas e médias empresas e também tem produtos prontos, como o Invexa e o Cotaí, para quem quer começar com algo mais simples.',

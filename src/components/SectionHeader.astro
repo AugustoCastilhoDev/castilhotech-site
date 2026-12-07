@@ -1,0 +1,27 @@
+---
+/**
+ * Cabeçalho padrão das seções: rótulo numerado, título (h2) e texto de apoio.
+ * O id do título é usado no aria-labelledby da seção.
+ */
+interface Props {
+  id: string;
+  num?: string;
+  eyebrow: string;
+  titulo: string;
+  lead?: string;
+  center?: boolean;
+  class?: string;
+}
+
+const { id, num, eyebrow, titulo, lead, center = false, class: className } = Astro.props;
+---
+
+<header class:list={['section-header', center && 'section-header--center', className]}>
+  <span class="eyebrow">
+    {num && <span class="eyebrow__num" aria-hidden="true">{num}</span>}
+    {eyebrow}
+  </span>
+  <h2 id={id} class="section-title">{titulo}</h2>
+  {lead && <p class="section-lead">{lead}</p>}
+  <slot />
+</header>

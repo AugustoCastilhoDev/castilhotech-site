@@ -1,59 +1,88 @@
 ---
-import fs from 'node:fs';
-import path from 'node:path';
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import Icon from '../Icon.astro';
+import SectionHeader from '../SectionHeader.astro';
+import WhatsAppButton from '../WhatsAppButton.astro';
 import { projetos } from '../../data/projetos';
+import { secoes } from '../../data/textos';
 
-/** Só mostra a imagem se o arquivo já existir em public/; senão, espaço reservado. */
-const existe = (src?: string) =>
-  !!src && fs.existsSync(path.join(process.cwd(), 'public', src.replace(/^\//, '')));
+const t = secoes.projetos;
+
+// Todas as imagens de src/assets/projetos/, indexadas pelo nome do arquivo
+const arquivos = import.meta.glob<{ default: ImageMetadata }>(
+  '/src/assets/projetos/*.{jpg,jpeg,png,webp}',
+  { eager: true },
+);
+const imagens = new Map(
+  Object.entries(arquivos).map(([caminho, mod]) => [caminho.split('/').pop()!, mod.default]),
+);
+
+const itens = projetos.map((p) => {
+  const imagem = p.imagem ? imagens.get(p.imagem) : undefined;
+  if (p.imagem && !imagem) {
+    console.warn(
+      `[projetos] Imagem "${p.imagem}" não encontrada em src/assets/projetos/. O card "${p.titulo}" vai mostrar um espaço reservado.`,
+    );
+  }
+  return { ...p, img: imagem };
+});
+
+const unico = itens.length === 1;
 ---
 
-<section id="projetos" class="section theme-light" aria-labelledby="projetos-titulo">
-  <div class="container">
-    <header class="section-header">
-      <span class="eyebrow">Projetos entregues</span>
-      <h2 id="projetos-titulo" class="section-title">Trabalhos feitos para clientes</h2>
-      <p class="section-lead">
-        Alguns dos trabalhos que a Castilho Tech já entregou para clientes.
-      </p>
-    </header>
+{
+  itens.length > 0 && (
+    <section id="projetos" class="section theme-dark theme-dark--alt" aria-labelledby="projetos-titulo">
+      <div class="container">
+        <SectionHeader id="projetos-titulo" num="03" eyebrow={t.eyebrow} titulo={t.titulo} lead={t.lead} />
 
-    <ul class:list={['projetos', projetos.length === 1 && 'projetos--unico']} role="list">
-      {
-        projetos.map((p) => (
-          <li class="projeto">
-            <div class="projeto__media">
-              {existe(p.imagem) ? (
-                <img src={p.imagem} alt={p.alt ?? ''} width="1200" height="900" loading="lazy" decoding="async" />
-              ) : (
-                <div class="projeto__placeholder" role="img" aria-label={p.alt ?? 'Imagem do projeto em breve'}>
-                  <Icon name="document" size={40} strokeWidth={1.25} />
-                </div>
-              )}
-            </div>
-            <div class="projeto__body">
-              <span class="projeto__categoria">{p.categoria}</span>
-              <h3 class="projeto__titulo">{p.titulo}</h3>
-              <p class="projeto__descricao">{p.descricao}</p>
-              {p.link && (
-                <a href={p.link} class="projeto__link" target="_blank" rel="noopener">
-                  Ver projeto<span class="sr-only"> {p.titulo} (abre em nova aba)</span>
-                  <Icon name="arrowUpRight" size={16} />
-                </a>
-              )}
-            </div>
-          </li>
-        ))
-      }
-    </ul>
-  </div>
-</section>
+        <ul class:list={['projetos', unico && 'projetos--unico']} role="list">
+          {itens.map((p) => (
+            <li class="projeto card">
+              <div class="projeto__media">
+                {p.img ? (
+                  <Picture
+                    src={p.img}
+                    alt={p.alt ?? ''}
+                    formats={['avif', 'webp']}
+                    widths={[400, 640, 960, 1200]}
+                    sizes={unico ? '(min-width: 64rem) 37rem, (min-width: 40rem) 40rem, 100vw' : '(min-width: 64rem) 23rem, (min-width: 40rem) 50vw, 100vw'}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ) : (
+                  <div class="projeto__placeholder" role="img" aria-label={p.alt ?? 'Imagem do projeto em breve'}>
+                    <Icon name="document" size={40} strokeWidth={1.25} />
+                  </div>
+                )}
+              </div>
+              <div class="projeto__body">
+                <span class="projeto__categoria rotulo">{p.categoria}</span>
+                <h3 class="projeto__titulo">{p.titulo}</h3>
+                <p class="projeto__descricao">{p.descricao}</p>
+                {p.link && (
+                  <a href={p.link} class="projeto__link" target="_blank" rel="noopener">
+                    Ver projeto<span class="sr-only"> {p.titulo} (abre em nova aba)</span>
+                    <Icon name="arrowUpRight" size={16} />
+                  </a>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        <div class="section-cta">
+          <p>{t.chamada}</p>
+          <WhatsAppButton />
+        </div>
+      </div>
+    </section>
+  )
+}
 
 <style>
   .projetos {
-    list-style: none;
-    padding: 0;
     display: grid;
     gap: var(--space-5);
   }
@@ -62,19 +91,15 @@ const existe = (src?: string) =>
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    background: var(--c-bg-light);
-    border: 1px solid var(--c-border);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-light);
   }
 
   .projeto__media {
     aspect-ratio: 4 / 3;
-    background: var(--c-surface);
+    background: var(--c-surface-dark-2);
     border-bottom: 1px solid var(--c-border);
   }
 
-  .projeto__media img {
+  .projeto__media :global(img) {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -86,14 +111,10 @@ const existe = (src?: string) =>
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #9aa5b6;
+    color: var(--c-placeholder-icon);
     background:
-      repeating-linear-gradient(
-        -45deg,
-        transparent 0 14px,
-        rgb(11 18 32 / 0.025) 14px 28px
-      ),
-      var(--c-surface);
+      repeating-linear-gradient(-45deg, transparent 0 14px, rgb(238 242 247 / 0.03) 14px 28px),
+      var(--c-surface-dark-2);
   }
 
   .projeto__body {
@@ -104,10 +125,6 @@ const existe = (src?: string) =>
   }
 
   .projeto__categoria {
-    font-family: var(--font-mono);
-    font-size: var(--fs-xs);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
     color: var(--c-accent);
   }
 
@@ -130,10 +147,14 @@ const existe = (src?: string) =>
     text-underline-offset: 3px;
   }
 
+  /* Dois ou mais projetos: grade que se ajusta à largura */
+  .projetos:not(.projetos--unico) {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  }
+
   /*
-   * Com um projeto só: em telas médias o card fica empilhado e centralizado;
-   * a partir de 64rem fica horizontal. minmax(0, …) impede que a largura
-   * natural da imagem empurre a coluna de texto.
+   * Um projeto só: empilhado e centralizado em telas médias; horizontal a
+   * partir de 64rem. minmax(0, …) impede a imagem de empurrar o texto.
    */
   .projetos--unico {
     max-width: 40rem;
@@ -158,18 +179,6 @@ const existe = (src?: string) =>
     .projetos--unico .projeto__body {
       justify-content: center;
       padding: var(--space-7);
-    }
-  }
-
-  @media (min-width: 40rem) {
-    .projetos:not(.projetos--unico) {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
-  @media (min-width: 64rem) {
-    .projetos:not(.projetos--unico) {
-      grid-template-columns: repeat(3, 1fr);
     }
   }
 </style>

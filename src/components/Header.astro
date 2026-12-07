@@ -1,13 +1,13 @@
 ---
 import { site, navegacao } from '../config/site';
 import Icon from './Icon.astro';
-import logoEscuro from '../assets/brand/horizontal-fundo-escuro.svg?url';
+import logoEscuro from '../assets/brand/horizontal-fundo-escuro.svg';
 ---
 
 <header class="site-header theme-dark" data-header>
   <div class="container site-header__inner">
     <a href="/" class="site-header__logo" aria-label={`${site.marca} — página inicial`}>
-      <img src={logoEscuro} alt="" width="410" height="97" />
+      <img src={logoEscuro.src} alt="" width={logoEscuro.width} height={logoEscuro.height} />
     </a>
 
     <button
@@ -27,7 +27,7 @@ import logoEscuro from '../assets/brand/horizontal-fundo-escuro.svg?url';
         {
           navegacao.map((item) => (
             <li>
-              <a href={item.href} class="site-nav__link">
+              <a href={item.href} class="site-nav__link" data-nav-link>
                 {item.rotulo}
               </a>
             </li>
@@ -57,11 +57,16 @@ import logoEscuro from '../assets/brand/horizontal-fundo-escuro.svg?url';
   if (header && toggle && menu && label) {
     const desktop = window.matchMedia('(min-width: 60rem)');
 
+    // Com o menu aberto no celular, o resto da página fica inerte: o foco do
+    // teclado e o leitor de tela não saem do menu.
+    const foraDoMenu = document.querySelectorAll<HTMLElement>('main, footer, .skip-link');
+
     const setOpen = (open: boolean) => {
       toggle.setAttribute('aria-expanded', String(open));
       label.textContent = open ? 'Fechar menu' : 'Abrir menu';
       header.classList.toggle('is-open', open);
       document.body.classList.toggle('menu-open', open);
+      foraDoMenu.forEach((el) => (el.inert = open));
     };
 
     toggle.addEventListener('click', () => {
@@ -92,6 +97,31 @@ import logoEscuro from '../assets/brand/horizontal-fundo-escuro.svg?url';
         header.classList.toggle('is-scrolled', !entrada.isIntersecting);
       }).observe(sentinela);
     }
+
+    // Item do menu da seção visível marcado com aria-current
+    const links = new Map<string, HTMLAnchorElement>();
+    document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]').forEach((link) => {
+      const id = link.hash.slice(1);
+      if (id && document.getElementById(id)) links.set(id, link);
+    });
+    if (links.size) {
+      const marcar = (id: string | null) =>
+        links.forEach((link, chave) => {
+          if (chave === id) link.setAttribute('aria-current', 'true');
+          else link.removeAttribute('aria-current');
+        });
+      // Faixa no meio da tela: a seção que passa por ela é a atual
+      const observador = new IntersectionObserver(
+        (entradas) => {
+          entradas.forEach((e) => {
+            if (e.isIntersecting) marcar(e.target.id);
+            else if (links.get(e.target.id)?.hasAttribute('aria-current')) marcar(null);
+          });
+        },
+        { rootMargin: '-45% 0px -50% 0px' },
+      );
+      links.forEach((_, id) => observador.observe(document.getElementById(id)!));
+    }
   }
 </script>
 
@@ -115,7 +145,7 @@ import logoEscuro from '../assets/brand/horizontal-fundo-escuro.svg?url';
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: rgb(7 11 20 / 0.92);
+    background: var(--c-header-bg);
     backdrop-filter: saturate(140%) blur(10px);
     -webkit-backdrop-filter: saturate(140%) blur(10px);
   }
@@ -200,15 +230,16 @@ import logoEscuro from '../assets/brand/horizontal-fundo-escuro.svg?url';
   .site-nav__link {
     display: block;
     padding: var(--space-4) 0;
-    font-family: var(--font-heading);
-    font-size: var(--fs-xl);
+    font-family: var(--font-body);
+    font-size: var(--fs-lg);
     font-weight: 500;
     color: var(--c-text-on-dark);
     text-decoration: none;
     border-bottom: 1px solid var(--c-border-dark);
   }
 
-  .site-nav__link:hover {
+  .site-nav__link:hover,
+  .site-nav__link[aria-current] {
     color: var(--c-green);
   }
 
@@ -246,10 +277,17 @@ import logoEscuro from '../assets/brand/horizontal-fundo-escuro.svg?url';
       font-weight: 500;
       color: var(--c-text-on-dark-muted);
       border-bottom: 0;
+      text-decoration: underline 2px transparent;
+      text-underline-offset: 6px;
+      transition:
+        color var(--dur) var(--ease),
+        text-decoration-color var(--dur) var(--ease);
     }
 
-    .site-nav__link:hover {
+    .site-nav__link:hover,
+    .site-nav__link[aria-current] {
       color: var(--c-text-on-dark);
+      text-decoration-color: var(--c-green);
     }
 
     .site-nav__cta {

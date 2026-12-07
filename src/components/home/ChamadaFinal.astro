@@ -1,16 +1,15 @@
 ---
 import WhatsAppButton from '../WhatsAppButton.astro';
+import { chamadaFinal } from '../../data/textos';
 ---
 
-<section class="chamada theme-dark" aria-labelledby="chamada-titulo">
+<section class="chamada theme-dark theme-dark--alt" aria-labelledby="chamada-titulo">
   <div class="container">
-    <div class="chamada__box">
+    <div class="chamada__box bg-grid">
       <div>
-        <h2 id="chamada-titulo" class="chamada__titulo">Vamos conversar sobre o seu negócio?</h2>
-        <p class="chamada__texto">
-          Conte o que está tomando o seu tempo hoje. A Castilho Tech mostra o que dá para
-          resolver com tecnologia e quanto isso custa.
-        </p>
+        <p class="chamada__prompt" aria-hidden="true"><span>&gt;</span> próximo_passo</p>
+        <h2 id="chamada-titulo" class="chamada__titulo">{chamadaFinal.titulo}</h2>
+        <p class="chamada__texto">{chamadaFinal.texto}</p>
       </div>
       <WhatsAppButton size="lg" class="chamada__btn" />
     </div>
@@ -23,18 +22,23 @@ import WhatsAppButton from '../WhatsAppButton.astro';
   }
 
   .chamada__box {
-    position: relative;
     display: grid;
     gap: var(--space-6);
     align-items: center;
     padding: clamp(1.75rem, 1rem + 3vw, 3.5rem);
-    background: var(--c-surface-dark);
+    background: var(--c-bg-dark);
     border-radius: var(--radius-lg);
-    isolation: isolate;
+    overflow: hidden;
   }
 
-  /* borda fina com o degradê da marca */
-  .chamada__box::before {
+  /* Grade preenchendo a caixa inteira */
+  .chamada__box.bg-grid::before {
+    mask-image: linear-gradient(90deg, transparent, #000 60%);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 60%);
+  }
+
+  /* Borda fina com o degradê da marca */
+  .chamada__box::after {
     content: '';
     position: absolute;
     inset: 0;
@@ -47,6 +51,17 @@ import WhatsAppButton from '../WhatsAppButton.astro';
       linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
+  }
+
+  .chamada__prompt {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    color: var(--c-text-on-dark-muted);
+    margin-bottom: var(--space-3);
+  }
+
+  .chamada__prompt span {
+    color: var(--c-green);
   }
 
   .chamada__titulo {

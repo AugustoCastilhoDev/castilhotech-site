@@ -1,6 +1,7 @@
 ---
 /** Layout das páginas de texto (políticas de privacidade). */
 import BaseLayout from './BaseLayout.astro';
+import Icon from '../components/Icon.astro';
 
 interface Props {
   title: string;
@@ -14,7 +15,7 @@ const { title, description, eyebrow = 'Documento', atualizadoEm } = Astro.props;
 ---
 
 <BaseLayout title={title} description={description}>
-  <header class="legal-hero theme-dark">
+  <header class="legal-hero theme-dark bg-grid">
     <div class="container container--narrow">
       <span class="eyebrow">{eyebrow}</span>
       <h1 class="legal-hero__title">{title}</h1>
@@ -25,6 +26,9 @@ const { title, description, eyebrow = 'Documento', atualizadoEm } = Astro.props;
   <article class="section theme-light">
     <div class="container container--narrow prose">
       <slot />
+      <p class="legal-voltar">
+        <a href="/"><Icon name="arrowRight" size={16} class="legal-voltar__icon" />Voltar para a página inicial</a>
+      </p>
     </div>
   </article>
 </BaseLayout>
@@ -66,7 +70,7 @@ const { title, description, eyebrow = 'Documento', atualizadoEm } = Astro.props;
 
   .prose :global(p),
   .prose :global(li) {
-    color: #2d3748;
+    color: var(--c-text-on-light);
   }
 
   .prose :global(ul) {
@@ -95,5 +99,23 @@ const { title, description, eyebrow = 'Documento', atualizadoEm } = Astro.props;
     border-radius: var(--radius);
     font-weight: 500;
     color: var(--c-text-on-light);
+  }
+
+  .prose .legal-voltar {
+    margin-top: var(--space-7);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--c-border-light);
+  }
+
+  .prose .legal-voltar a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 44px;
+    font-weight: 600;
+  }
+
+  .legal-voltar :global(.legal-voltar__icon) {
+    transform: rotate(180deg);
   }
 </style>

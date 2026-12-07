@@ -9,7 +9,7 @@ import WhatsAppButton from '../components/WhatsAppButton.astro';
   description="A página que você procurou não existe ou mudou de endereço."
   noindex
 >
-  <section class="nf theme-dark">
+  <section class="nf theme-dark bg-grid">
     <div class="container container--narrow nf__inner">
       <span class="nf__code" aria-hidden="true">404</span>
       <h1 class="nf__title">Página não encontrada</h1>
@@ -18,11 +18,11 @@ import WhatsAppButton from '../components/WhatsAppButton.astro';
         fale direto com a Castilho Tech.
       </p>
       <div class="nf__actions">
+        <WhatsAppButton size="lg" />
         <a href="/" class="btn btn--secondary btn--lg">
           Voltar para a página inicial
           <Icon name="arrowRight" size={18} />
         </a>
-        <WhatsAppButton size="lg" />
       </div>
     </div>
   </section>
@@ -31,6 +31,7 @@ import WhatsAppButton from '../components/WhatsAppButton.astro';
 <style>
   .nf {
     min-height: calc(100vh - var(--header-h));
+    min-height: calc(100svh - var(--header-h));
     display: flex;
     align-items: center;
     padding-block: var(--space-8);
@@ -42,14 +43,12 @@ import WhatsAppButton from '../components/WhatsAppButton.astro';
 
   .nf__code {
     display: block;
-    font-family: var(--font-mono);
+    font-family: var(--font-heading);
     font-size: clamp(4rem, 3rem + 6vw, 7rem);
-    font-weight: 500;
+    font-weight: 600;
     line-height: 1;
-    background: var(--gradient-brand);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    letter-spacing: -0.03em;
+    color: var(--c-green);
   }
 
   .nf__title {
