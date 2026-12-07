@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+---
+
+<BaseLayout
+  title="Página não encontrada"
+  description="A página que você procurou não existe ou mudou de endereço."
+  noindex
+>
+  <section class="nf theme-dark">
+    <div class="container container--narrow nf__inner">
+      <span class="nf__code" aria-hidden="true">404</span>
+      <h1 class="nf__title">Página não encontrada</h1>
+      <p class="nf__text">
+        O endereço que você acessou não existe ou mudou de lugar. Volte para a página inicial ou
+        fale direto com a Castilho Tech.
+      </p>
+      <div class="nf__actions">
+        <a href="/" class="btn btn--secondary btn--lg">
+          Voltar para a página inicial
+          <Icon name="arrowRight" size={18} />
+        </a>
+        <WhatsAppButton size="lg" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .nf {
+    min-height: calc(100vh - var(--header-h));
+    display: flex;
+    align-items: center;
+    padding-block: var(--space-8);
+  }
+
+  .nf__inner {
+    text-align: center;
+  }
+
+  .nf__code {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: clamp(4rem, 3rem + 6vw, 7rem);
+    font-weight: 500;
+    line-height: 1;
+    background: var(--gradient-brand);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .nf__title {
+    font-size: var(--fs-2xl);
+    margin-top: var(--space-5);
+  }
+
+  .nf__text {
+    margin: var(--space-4) auto 0;
+    max-width: 34rem;
+    color: var(--c-text-on-dark-muted);
+    font-size: var(--fs-lg);
+  }
+
+  .nf__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+  }
+
+  @media (max-width: 29.99rem) {
+    .nf__actions :global(.btn) {
+      width: 100%;
+    }
+  }
+</style>

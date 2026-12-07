@@ -1,0 +1,102 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { site } from '../config/site';
+
+// Atualize esta data sempre que mudar o texto da política.
+const atualizadoEm = '7 de dezembro de 2026';
+---
+
+<LegalLayout
+  title="Política de Privacidade"
+  description="Como o site da Castilho Tech trata dados pessoais, de acordo com a LGPD: sem cookies de rastreamento, estatísticas anônimas e contatos usados só para responder."
+  eyebrow="Privacidade e LGPD"
+  atualizadoEm={atualizadoEm}
+>
+  <p class="destaque">
+    Este site não usa cookies de rastreamento, não exibe anúncios e não tem formulários. Os
+    únicos dados pessoais que a Castilho Tech recebe são os que você mesmo envia ao entrar em
+    contato.
+  </p>
+
+  <h2>1. Quem é o controlador dos dados</h2>
+  <p>
+    O controlador dos dados tratados neste site ({site.url.replace('https://', '')}) é a
+    {' '}<strong>{site.razaoSocial}</strong>, CNPJ {site.cnpj}, com sede em {site.cidadeUf}.
+    Contato para assuntos de privacidade: <a href={`mailto:${site.email}`}>{site.email}</a>.
+  </p>
+
+  <h2>2. Estatísticas de acesso</h2>
+  <p>
+    Para saber quantas pessoas visitam o site e quais páginas são mais vistas, a Castilho Tech
+    usa o <strong>Cloudflare Web Analytics</strong>. Essa ferramenta:
+  </p>
+  <ul>
+    <li>não usa cookies nem armazena nada no seu navegador;</li>
+    <li>não identifica quem você é nem acompanha você em outros sites;</li>
+    <li>gera apenas números agregados, como total de visitas, páginas acessadas, país de origem e tipo de dispositivo.</li>
+  </ul>
+
+  <h2>3. Hospedagem e segurança</h2>
+  <p>
+    O site é hospedado na Cloudflare. Como acontece com qualquer site, a infraestrutura de
+    hospedagem processa dados técnicos da conexão, como endereço IP e tipo de navegador, para
+    entregar as páginas e proteger o site contra ataques. Esses dados não são usados pela
+    Castilho Tech para identificar visitantes.
+  </p>
+  <p>
+    As fontes e imagens do site são servidas pelo próprio domínio, sem chamadas a serviços de
+    terceiros como Google Fonts.
+  </p>
+
+  <h2>4. Contato por WhatsApp e e-mail</h2>
+  <p>
+    Quando você fala com a Castilho Tech pelo WhatsApp ({site.whatsapp.exibicao}) ou pelo e-mail
+    {' '}<a href={`mailto:${site.email}`}>{site.email}</a>, recebemos as informações que você decidir
+    enviar, como nome, telefone, e-mail e a descrição do seu projeto.
+  </p>
+  <p>Esses dados são usados <strong>somente</strong> para:</p>
+  <ul>
+    <li>responder ao seu contato e preparar orçamentos;</li>
+    <li>conduzir o projeto, caso você contrate a Castilho Tech;</li>
+    <li>cumprir obrigações legais e fiscais, quando houver contratação.</li>
+  </ul>
+  <p>
+    A Castilho Tech não vende, não aluga e não compartilha esses dados com terceiros para fins de
+    marketing. As mensagens ficam guardadas pelo tempo necessário ao atendimento e ao
+    cumprimento de obrigações legais.
+  </p>
+  <p>
+    O WhatsApp é um serviço da Meta e tem sua própria política de privacidade, que vale para as
+    conversas feitas por ele.
+  </p>
+
+  <h2>5. Links para outros sites</h2>
+  <p>
+    Este site tem links para os produtos da Castilho Tech (como Invexa, Invexa Frete e Cotaí), para
+    o Instagram e para o WhatsApp. Ao acessá-los, valem as políticas de privacidade de cada
+    serviço.
+  </p>
+
+  <h2>6. Seus direitos</h2>
+  <p>
+    Pela Lei Geral de Proteção de Dados (Lei nº 13.709/2018), você pode, a qualquer momento,
+    pedir para:
+  </p>
+  <ul>
+    <li>confirmar se a Castilho Tech trata dados seus e acessar esses dados;</li>
+    <li>corrigir dados incompletos, inexatos ou desatualizados;</li>
+    <li>excluir dados que não precisem ser mantidos por obrigação legal;</li>
+    <li>saber com quem seus dados foram compartilhados, se for o caso;</li>
+    <li>revogar um consentimento dado anteriormente.</li>
+  </ul>
+  <p>
+    Para exercer esses direitos, escreva para <a href={`mailto:${site.email}`}>{site.email}</a>.
+    Você também pode apresentar reclamação à Autoridade Nacional de Proteção de Dados (ANPD).
+  </p>
+
+  <h2>7. Alterações nesta política</h2>
+  <p>
+    Esta política pode ser atualizada para refletir mudanças no site ou na legislação. A data da
+    última atualização fica sempre no topo desta página.
+  </p>
+</LegalLayout>

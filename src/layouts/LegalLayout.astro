@@ -1,0 +1,99 @@
+---
+/** Layout das páginas de texto (políticas de privacidade). */
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  eyebrow?: string;
+  /** Data da última atualização, já formatada (ex.: "7 de dezembro de 2026"). */
+  atualizadoEm: string;
+}
+
+const { title, description, eyebrow = 'Documento', atualizadoEm } = Astro.props;
+---
+
+<BaseLayout title={title} description={description}>
+  <header class="legal-hero theme-dark">
+    <div class="container container--narrow">
+      <span class="eyebrow">{eyebrow}</span>
+      <h1 class="legal-hero__title">{title}</h1>
+      <p class="legal-hero__date">Última atualização: {atualizadoEm}</p>
+    </div>
+  </header>
+
+  <article class="section theme-light">
+    <div class="container container--narrow prose">
+      <slot />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .legal-hero {
+    padding-block: clamp(3rem, 2rem + 4vw, 5rem);
+    border-bottom: 1px solid var(--c-border-dark);
+  }
+
+  .legal-hero__title {
+    font-size: var(--fs-3xl);
+    margin-top: var(--space-3);
+  }
+
+  .legal-hero__date {
+    margin-top: var(--space-4);
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    color: var(--c-text-on-dark-muted);
+  }
+
+  .prose {
+    color: var(--c-text-on-light);
+  }
+
+  .prose :global(> * + *) {
+    margin-top: var(--space-4);
+  }
+
+  .prose :global(h2) {
+    font-size: var(--fs-xl);
+    margin-top: var(--space-7);
+  }
+
+  .prose :global(h2:first-child) {
+    margin-top: 0;
+  }
+
+  .prose :global(p),
+  .prose :global(li) {
+    color: #2d3748;
+  }
+
+  .prose :global(ul) {
+    padding-left: 1.25rem;
+  }
+
+  .prose :global(li + li) {
+    margin-top: var(--space-2);
+  }
+
+  .prose :global(a) {
+    color: var(--c-blue-light-bg);
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+  }
+
+  .prose :global(strong) {
+    font-weight: 600;
+    color: var(--c-text-on-light);
+  }
+
+  .prose :global(.destaque) {
+    padding: var(--space-5);
+    background: var(--c-surface-light);
+    border-left: 4px solid var(--c-green-light-bg);
+    border-radius: var(--radius);
+    font-weight: 500;
+    color: var(--c-text-on-light);
+  }
+</style>

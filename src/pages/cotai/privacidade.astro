@@ -1,0 +1,92 @@
+---
+import LegalLayout from '../../layouts/LegalLayout.astro';
+import { site } from '../../config/site';
+
+// Atualize esta data sempre que mudar o texto da política.
+const atualizadoEm = '7 de dezembro de 2026';
+---
+
+<LegalLayout
+  title="Política de Privacidade do Cotaí"
+  description="Política de privacidade do aplicativo Cotaí: o app não coleta nem envia dados pessoais, tudo fica salvo no próprio aparelho."
+  eyebrow="Aplicativo Cotaí"
+  atualizadoEm={atualizadoEm}
+>
+  <p class="destaque">
+    O Cotaí não coleta, não envia e não armazena seus dados pessoais em servidores. Tudo o que
+    você cadastra fica salvo apenas no seu próprio aparelho.
+  </p>
+
+  <h2>1. Sobre o aplicativo</h2>
+  <p>
+    O Cotaí é um aplicativo para criar orçamentos em PDF, disponível na web e para Android. Ele é
+    desenvolvido e mantido pela <strong>{site.razaoSocial}</strong>, CNPJ {site.cnpj},
+    {' '}{site.cidadeUf}.
+  </p>
+
+  <h2>2. Dados que o app não coleta</h2>
+  <ul>
+    <li>Não há cadastro, login ou conta de usuário.</li>
+    <li>O app não usa cookies de rastreamento, ferramentas de análise de uso (analytics) nem anúncios.</li>
+    <li>O app não envia para a Castilho Tech, nem para terceiros, os dados que você cadastra.</li>
+  </ul>
+
+  <h2>3. Onde ficam os seus dados</h2>
+  <p>
+    Os dados da sua empresa, clientes, catálogo de itens e orçamentos ficam salvos
+    {' '}<strong>somente no armazenamento local do aparelho</strong>: no navegador, na versão web, ou
+    no próprio aplicativo, na versão Android. Os PDFs também são gerados no aparelho. Depois de
+    aberto pela primeira vez, o app funciona sem internet.
+  </p>
+
+  <h2>4. Backup</h2>
+  <p>
+    O Cotaí permite exportar um arquivo de backup no formato JSON. Esse arquivo é criado e guardado
+    {' '}<strong>pelo próprio usuário</strong>, no local que ele escolher (por exemplo, no aparelho, em
+    um serviço de nuvem pessoal ou enviado para si mesmo). A Castilho Tech não recebe nem tem
+    acesso a esse arquivo.
+  </p>
+  <p>
+    Se você limpar os dados do navegador, desinstalar o app ou trocar de aparelho sem um backup,
+    as informações serão perdidas, porque não existe cópia em servidor.
+  </p>
+
+  <h2>5. Quando algo sai do aparelho</h2>
+  <p>
+    Somente quando <strong>você</strong> decide: ao compartilhar um PDF, abrir o WhatsApp com o
+    resumo de um orçamento ou exportar um backup. Nesses casos, o conteúdo vai apenas para o
+    aplicativo ou local que você escolher.
+  </p>
+
+  <h2>6. Compras do Cotaí Pro</h2>
+  <p>
+    No app Android, o recurso opcional <strong>Cotaí Pro</strong> é adquirido pela Google Play. O
+    pagamento é processado inteiramente pelo Google, de acordo com a
+    {' '}<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política de Privacidade do Google</a>.
+  </p>
+  <p>
+    A Castilho Tech <strong>não recebe dados de pagamento</strong>, como número de cartão, nome
+    ou e-mail da conta Google. Para saber se o Pro foi adquirido, o app consulta a Google Play no
+    próprio aparelho e guarda localmente apenas essa informação (adquirido ou não). Reembolsos e
+    histórico de compras ficam na sua conta Google Play.
+  </p>
+
+  <h2>7. Crianças</h2>
+  <p>
+    O Cotaí é uma ferramenta de trabalho voltada a empresas e profissionais e não é direcionado a
+    crianças.
+  </p>
+
+  <h2>8. Alterações nesta política</h2>
+  <p>
+    Esta política pode ser atualizada quando o app ganhar novos recursos. A data da última
+    atualização fica sempre no topo desta página.
+  </p>
+
+  <h2>9. Contato</h2>
+  <p>
+    Dúvidas sobre privacidade no Cotaí podem ser enviadas para
+    {' '}<a href={`mailto:${site.email}`}>{site.email}</a> ou pelo WhatsApp
+    {' '}<a href={site.whatsapp.link} target="_blank" rel="noopener">{site.whatsapp.exibicao}</a>.
+  </p>
+</LegalLayout>

@@ -1,0 +1,82 @@
+<!doctype html>
+<!--
+  Modelo da imagem de compartilhamento (public/og-image.png, 1200x630).
+  Para gerar de novo: node scripts/gerar-og.mjs  (veja o README).
+-->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-family: 'SG';
+        src: url('../node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2') format('woff2');
+        font-weight: 300 700;
+      }
+      @font-face {
+        font-family: 'JBM';
+        src: url('../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2');
+        font-weight: 100 800;
+      }
+      * { margin: 0; box-sizing: border-box; }
+      html, body { width: 1200px; height: 630px; }
+      body {
+        position: relative;
+        overflow: hidden;
+        background: #070b14;
+        color: #eef2f7;
+        font-family: 'SG', sans-serif;
+        padding: 72px 80px;
+        display: flex;
+        flex-direction: column;
+      }
+      body::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgb(238 242 247 / 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgb(238 242 247 / 0.04) 1px, transparent 1px);
+        background-size: 48px 48px;
+        -webkit-mask-image: radial-gradient(ellipse 70% 80% at 85% 20%, #000 20%, transparent 70%);
+      }
+      .logo { position: relative; height: 92px; width: auto; align-self: flex-start; }
+      h1 {
+        position: relative;
+        margin-top: auto;
+        font-size: 60px;
+        line-height: 1.12;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        max-width: 940px;
+      }
+      h1 span { color: #2ee6a6; }
+      .rodape {
+        position: relative;
+        margin-top: 40px;
+        padding-top: 24px;
+        border-top: 1px solid #1e2a40;
+        display: flex;
+        justify-content: space-between;
+        font-family: 'JBM', monospace;
+        font-size: 22px;
+        letter-spacing: 0.04em;
+        color: #a7b1c2;
+      }
+      .barra {
+        position: absolute;
+        left: 0; right: 0; bottom: 0;
+        height: 8px;
+        background: linear-gradient(90deg, #2ee6a6, #3b9cff);
+      }
+    </style>
+  </head>
+  <body>
+    <img class="logo" src="../src/assets/brand/horizontal-fundo-escuro.svg" alt="" />
+    <h1>Sistemas, sites e automações <span>sob medida</span> para pequenas e médias empresas.</h1>
+    <div class="rodape">
+      <span>castilhotech.dev.br</span>
+      <span>Leopoldina/MG</span>
+    </div>
+    <div class="barra"></div>
+  </body>
+</html>
