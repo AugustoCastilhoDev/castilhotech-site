@@ -1,0 +1,162 @@
+---
+import { site, navegacao } from '../config/site';
+import Icon from './Icon.astro';
+import logoEscuro from '../assets/brand/horizontal-fundo-escuro.svg?url';
+
+const ano = new Date().getFullYear();
+---
+
+<footer class="site-footer theme-dark">
+  <div class="container">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        <a href="/" class="site-footer__logo" aria-label={`${site.marca} — página inicial`}>
+          <img src={logoEscuro} alt="" width="410" height="97" loading="lazy" />
+        </a>
+        <p class="site-footer__tagline">
+          Sistemas, sites e automações sob medida para pequenas e médias empresas.
+        </p>
+      </div>
+
+      <nav class="site-footer__col" aria-label="Links rápidos">
+        <h2 class="site-footer__heading">Navegação</h2>
+        <ul role="list">
+          {
+            navegacao.map((item) => (
+              <li>
+                <a href={item.href}>{item.rotulo}</a>
+              </li>
+            ))
+          }
+          <li><a href="/privacidade/">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-footer__col">
+        <h2 class="site-footer__heading">Fale conosco</h2>
+        <ul role="list">
+          <li>
+            <a href={site.whatsapp.link} target="_blank" rel="noopener">
+              <Icon name="whatsapp" size={18} />
+              {site.whatsapp.exibicao}
+              <span class="sr-only">(WhatsApp, abre em nova aba)</span>
+            </a>
+          </li>
+          <li>
+            <a href={`mailto:${site.email}`}>
+              <Icon name="mail" size={18} />
+              {site.email}
+            </a>
+          </li>
+          <li class="site-footer__city">
+            <Icon name="pin" size={18} />
+            {site.cidadeUf}
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="site-footer__bottom">
+      <p>
+        {site.razaoSocial} · CNPJ {site.cnpj} · {site.cidadeUf}
+      </p>
+      <p>
+        © {ano} {site.marca}. <a href="/privacidade/">Política de Privacidade</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding-block: var(--space-8) var(--space-6);
+    border-top: 1px solid var(--c-border-dark);
+    font-size: var(--fs-sm);
+  }
+
+  .site-footer__top {
+    display: grid;
+    gap: var(--space-7);
+  }
+
+  .site-footer__logo {
+    display: inline-block;
+    margin-left: 0;
+    border-radius: var(--radius-sm);
+  }
+
+  .site-footer__logo img {
+    height: 40px;
+    width: auto;
+  }
+
+  .site-footer__tagline {
+    margin-top: var(--space-3);
+    max-width: 22rem;
+    color: var(--c-text-on-dark-muted);
+  }
+
+  .site-footer__heading {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--c-green);
+    margin-bottom: var(--space-4);
+  }
+
+  .site-footer ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .site-footer__col a,
+  .site-footer__city {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 40px;
+    color: var(--c-text-on-dark-muted);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  .site-footer__col a:hover {
+    color: var(--c-text-on-dark);
+  }
+
+  .site-footer__bottom {
+    margin-top: var(--space-7);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--c-border-dark);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    font-size: var(--fs-xs);
+    color: var(--c-text-on-dark-muted);
+  }
+
+  .site-footer__bottom a {
+    color: var(--c-text-on-dark-muted);
+    text-underline-offset: 3px;
+  }
+
+  .site-footer__bottom a:hover {
+    color: var(--c-text-on-dark);
+  }
+
+  @media (min-width: 48rem) {
+    .site-footer__top {
+      grid-template-columns: 1.6fr 1fr 1.2fr;
+    }
+
+    .site-footer__bottom {
+      flex-direction: row;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+  }
+</style>

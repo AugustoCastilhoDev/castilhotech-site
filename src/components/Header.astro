@@ -1,0 +1,254 @@
+---
+import { site, navegacao } from '../config/site';
+import Icon from './Icon.astro';
+import logoEscuro from '../assets/brand/horizontal-fundo-escuro.svg?url';
+---
+
+<header class="site-header theme-dark" data-header>
+  <div class="container site-header__inner">
+    <a href="/" class="site-header__logo" aria-label={`${site.marca} — página inicial`}>
+      <img src={logoEscuro} alt="" width="410" height="97" />
+    </a>
+
+    <button
+      class="site-header__toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="menu-principal"
+      data-menu-toggle
+    >
+      <span class="site-header__toggle-open"><Icon name="menu" size={26} /></span>
+      <span class="site-header__toggle-close"><Icon name="close" size={26} /></span>
+      <span class="sr-only" data-menu-label>Abrir menu</span>
+    </button>
+
+    <nav class="site-nav" id="menu-principal" aria-label="Menu principal" data-menu>
+      <ul class="site-nav__list" role="list">
+        {
+          navegacao.map((item) => (
+            <li>
+              <a href={item.href} class="site-nav__link">
+                {item.rotulo}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a
+        href={site.whatsapp.link}
+        class="btn btn--primary site-nav__cta"
+        target="_blank"
+        rel="noopener"
+      >
+        <Icon name="whatsapp" size={20} />
+        {site.cta.principal}
+        <span class="sr-only">(abre o WhatsApp em nova aba)</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const label = document.querySelector<HTMLElement>('[data-menu-label]');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+
+  if (header && toggle && menu && label) {
+    const desktop = window.matchMedia('(min-width: 60rem)');
+
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      label.textContent = open ? 'Fechar menu' : 'Abrir menu';
+      header.classList.toggle('is-open', open);
+      document.body.classList.toggle('menu-open', open);
+    };
+
+    toggle.addEventListener('click', () => {
+      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+
+    // Fecha ao clicar em um link do menu
+    menu.addEventListener('click', (event) => {
+      if ((event.target as HTMLElement).closest('a')) setOpen(false);
+    });
+
+    // Fecha com Esc e devolve o foco ao botão
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && header.classList.contains('is-open')) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+
+    // Ao passar para o layout de desktop, garante o menu fechado
+    desktop.addEventListener('change', () => setOpen(false));
+
+    // Borda inferior ao rolar
+    const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+</script>
+
+<style>
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 50;
+    height: var(--header-h);
+    background: rgb(7 11 20 / 0.92);
+    backdrop-filter: saturate(140%) blur(10px);
+    -webkit-backdrop-filter: saturate(140%) blur(10px);
+    border-bottom: 1px solid transparent;
+    transition: border-color var(--dur) var(--ease);
+  }
+
+  .site-header.is-scrolled,
+  .site-header.is-open {
+    border-bottom-color: var(--c-border-dark);
+  }
+
+  .site-header__inner {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-5);
+  }
+
+  .site-header__logo {
+    display: block;
+    flex-shrink: 0;
+    /* compensa o respiro interno do SVG da marca */
+    margin-left: 0;
+    border-radius: var(--radius-sm);
+  }
+
+  .site-header__logo img {
+    height: 34px;
+    width: auto;
+  }
+
+  /* ---------- Botão do menu (celular) ---------- */
+  .site-header__toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin-right: -8px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: var(--radius-sm);
+    color: var(--c-text-on-dark);
+    cursor: pointer;
+  }
+
+  .site-header__toggle-close,
+  .is-open .site-header__toggle-open {
+    display: none;
+  }
+
+  .is-open .site-header__toggle-close {
+    display: inline-flex;
+  }
+
+  /* ---------- Navegação (celular: painel) ---------- */
+  .site-nav {
+    position: fixed;
+    top: var(--header-h);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: none;
+    flex-direction: column;
+    gap: var(--space-6);
+    padding: var(--space-6) var(--gutter) var(--space-7);
+    background: var(--c-bg-dark);
+    overflow-y: auto;
+  }
+
+  .is-open .site-nav {
+    display: flex;
+  }
+
+  .site-nav__list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .site-nav__link {
+    display: block;
+    padding: var(--space-4) 0;
+    font-family: var(--font-heading);
+    font-size: var(--fs-xl);
+    font-weight: 500;
+    color: var(--c-text-on-dark);
+    text-decoration: none;
+    border-bottom: 1px solid var(--c-border-dark);
+  }
+
+  .site-nav__link:hover {
+    color: var(--c-green);
+  }
+
+  .site-nav__cta {
+    align-self: stretch;
+  }
+
+  /* ---------- Desktop ---------- */
+  @media (min-width: 60rem) {
+    .site-header__toggle {
+      display: none;
+    }
+
+    .site-nav {
+      position: static;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: var(--space-6);
+      padding: 0;
+      background: none;
+      overflow: visible;
+    }
+
+    .site-nav__list {
+      flex-direction: row;
+      gap: var(--space-5);
+    }
+
+    .site-nav__link {
+      padding: var(--space-2) 0;
+      font-family: var(--font-body);
+      font-size: var(--fs-sm);
+      font-weight: 500;
+      color: var(--c-text-on-dark-muted);
+      border-bottom: 0;
+    }
+
+    .site-nav__link:hover {
+      color: var(--c-text-on-dark);
+    }
+
+    .site-nav__cta {
+      align-self: auto;
+      min-height: 42px;
+      padding: 0.5rem 1rem;
+    }
+  }
+
+  :global(body.menu-open) {
+    overflow: hidden;
+  }
+
+  @media (min-width: 60rem) {
+    :global(body.menu-open) {
+      overflow: auto;
+    }
+  }
+</style>

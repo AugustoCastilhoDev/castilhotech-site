@@ -1,0 +1,134 @@
+---
+/*
+ * FASE 1 — página provisória para revisar layout base, cores e tipografia.
+ * Será substituída pelas seções reais da home na Fase 2.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../config/site';
+
+const cores = [
+  ['Fundo escuro', '#070B14'],
+  ['Superfície', '#0D1422'],
+  ['Verde', '#2EE6A6'],
+  ['Azul', '#3B9CFF'],
+  ['Verde (fundo claro)', '#0E7F5A'],
+  ['Azul (fundo claro)', '#1D4ED8'],
+  ['Texto claro', '#EEF2F7'],
+  ['Texto escuro', '#0B1220'],
+  ['Texto secundário', '#4A5568'],
+];
+---
+
+<BaseLayout title="Prévia do layout">
+  <section class="section theme-dark" id="solucoes">
+    <div class="container">
+      <span class="eyebrow">Fase 1 · Prévia</span>
+      <h1 class="section-title" style="font-size: var(--fs-3xl)">
+        Layout base da Castilho Tech
+      </h1>
+      <p class="section-lead">
+        Seção escura de exemplo. Título em Space Grotesk, texto em Inter e rótulos em
+        JetBrains Mono.
+      </p>
+      <div class="demo-actions">
+        <a class="btn btn--primary btn--lg" href={site.whatsapp.link} target="_blank" rel="noopener">
+          <Icon name="whatsapp" size={20} />
+          {site.cta.principal}
+        </a>
+        <a class="btn btn--secondary btn--lg" href="#produtos">Botão secundário</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section theme-light" id="produtos">
+    <div class="container">
+      <span class="eyebrow">Seção clara</span>
+      <h2 class="section-title">Paleta da marca</h2>
+      <p class="section-lead">Seção clara de exemplo, com as versões de cor para fundo claro.</p>
+      <ul class="swatches" role="list">
+        {
+          cores.map(([nome, hex]) => (
+            <li>
+              <span class="swatch" style={`background:${hex}`} />
+              <strong>{nome}</strong>
+              <code>{hex}</code>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="demo-actions">
+        <a class="btn btn--primary" href={site.whatsapp.link} target="_blank" rel="noopener">
+          <Icon name="whatsapp" size={20} />
+          {site.cta.principal}
+        </a>
+        <a class="btn btn--secondary" href="#solucoes">Botão secundário</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section theme-light theme-light--alt" id="como-trabalhamos">
+    <div class="container">
+      <span class="eyebrow">Ícones de traço</span>
+      <h2 class="section-title">Conjunto de ícones</h2>
+      <div class="icons">
+        {
+          (['dashboard', 'browser', 'automation', 'devices', 'chat', 'document', 'layers', 'support', 'factory', 'handshake', 'target', 'mail', 'pin', 'whatsapp'] as const).map(
+            (n) => <Icon name={n} size={32} />,
+          )
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section theme-dark" id="contato">
+    <div class="container">
+      <span class="eyebrow">Contato</span>
+      <h2 class="section-title">Âncora de contato</h2>
+      <p class="section-lead">Os links do menu já rolam para estas âncoras provisórias.</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .demo-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+  }
+
+  .swatches {
+    list-style: none;
+    padding: 0;
+    margin-top: var(--space-6);
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+    gap: var(--space-4);
+    font-size: var(--fs-sm);
+  }
+
+  .swatches li {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .swatch {
+    height: 64px;
+    border-radius: var(--radius);
+    border: 1px solid var(--c-border);
+  }
+
+  .swatches code {
+    font-family: var(--font-mono);
+    color: var(--c-muted);
+  }
+
+  .icons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-5);
+    margin-top: var(--space-6);
+    color: var(--c-accent);
+  }
+</style>
