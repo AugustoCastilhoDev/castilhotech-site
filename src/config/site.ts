@@ -20,6 +20,11 @@ export const site = {
   url: 'https://castilhotech.dev.br',
   email: 'contato@castilhotech.dev.br',
 
+  instagram: {
+    usuario: '@castilho_digital',
+    link: 'https://www.instagram.com/castilho_digital/',
+  },
+
   whatsapp: {
     numero: whatsappNumero,
     exibicao: '(32) 99966-9302',

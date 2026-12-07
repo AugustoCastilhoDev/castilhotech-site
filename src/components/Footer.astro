@@ -48,6 +48,13 @@ const ano = new Date().getFullYear();
               {site.email}
             </a>
           </li>
+          <li>
+            <a href={site.instagram.link} target="_blank" rel="noopener">
+              <Icon name="instagram" size={18} />
+              {site.instagram.usuario}
+              <span class="sr-only">(Instagram, abre em nova aba)</span>
+            </a>
+          </li>
           <li class="site-footer__city">
             <Icon name="pin" size={18} />
             {site.cidadeUf}
