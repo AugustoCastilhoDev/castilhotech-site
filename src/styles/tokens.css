@@ -60,7 +60,7 @@
   --container: 72rem;
   --container-narrow: 46rem;
   --gutter: clamp(1.25rem, 0.8rem + 2vw, 2rem);
-  --header-h: 4.25rem;
+  --header-h: 4.5rem;
 
   /* Raios e sombras */
   --radius-sm: 6px;

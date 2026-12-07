@@ -102,6 +102,16 @@ a {
   border: 0;
 }
 
+/* Marcador do topo da página, observado pelo cabeçalho para mostrar a borda ao rolar */
+.scroll-sentinel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 8px;
+  pointer-events: none;
+}
+
 .skip-link {
   position: absolute;
   left: var(--space-4);
@@ -253,22 +263,25 @@ a {
   color: inherit;
 }
 
+/* Bordas com pelo menos 3:1 de contraste sobre o fundo (WCAG 1.4.11) */
 .theme-dark .btn--secondary {
-  border-color: var(--c-border-dark);
+  border-color: rgb(238 242 247 / 0.4);
   color: var(--c-text-on-dark);
 }
 
 .theme-dark .btn--secondary:hover {
   border-color: var(--c-blue);
+  background: rgb(59 156 255 / 0.08);
 }
 
 .theme-light .btn--secondary {
-  border-color: var(--c-border-light);
+  border-color: #7c8799;
   color: var(--c-text-on-light);
 }
 
 .theme-light .btn--secondary:hover {
   border-color: var(--c-blue-light-bg);
+  background: rgb(29 78 216 / 0.06);
 }
 
 .btn--lg {

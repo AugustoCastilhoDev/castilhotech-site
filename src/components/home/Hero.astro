@@ -12,13 +12,14 @@ const resultados = [
 <section class="hero theme-dark" aria-labelledby="hero-titulo">
   <div class="container hero__inner">
     <div class="hero__content">
-      <span class="eyebrow">Para pequenas e médias empresas</span>
+      <span class="eyebrow">Nascida de mais de 10 anos de rotina administrativa e fiscal</span>
       <h1 id="hero-titulo" class="hero__title">
-        Tecnologia que resolve os problemas reais do seu negócio.
+        Sua empresa organizada, com menos retrabalho e mais tempo para vender.
       </h1>
       <p class="hero__lead">
-        A Castilho Tech cria sistemas, sites e automações sob medida para pequenas e médias
-        empresas organizarem a gestão, economizarem tempo e venderem mais.
+        A Castilho Tech desenvolve sistemas de gestão, sites e automações sob medida para
+        pequenas e médias empresas. Primeiro entende como o seu negócio funciona; depois
+        entrega a solução que a sua equipe vai usar.
       </p>
       <div class="hero__actions">
         <WhatsAppButton size="lg" />
@@ -75,9 +76,8 @@ const resultados = [
   }
 
   .hero__title {
-    font-size: var(--fs-3xl);
+    font-size: clamp(2rem, 1.45rem + 2.3vw, 3.25rem);
     margin-top: var(--space-4);
-    max-width: 21ch;
   }
 
   .hero__lead {

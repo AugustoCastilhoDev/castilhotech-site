@@ -34,10 +34,10 @@ export const produtos: Produto[] = [
     nome: 'Cotaí',
     slogan: 'Orçamento pronto em 1 minuto',
     descricao:
-      'Cria orçamentos profissionais em PDF direto no celular, prontos para enviar pelo WhatsApp. Gratuito, funciona offline e os dados ficam só no aparelho.',
+      'Cria orçamentos profissionais em PDF direto no celular, prontos para enviar pelo WhatsApp. Gratuito na web; no app Android, recursos extras opcionais com o Cotaí Pro. Funciona offline e os dados ficam só no aparelho.',
     publico:
       'Pequenos negócios e profissionais autônomos, como eletricistas, oficinas, lojas e prestadores de serviço.',
     url: 'https://cotai-orcamentos.pages.dev',
-    selo: 'Em breve na Google Play',
+    selo: 'Na web · Em breve na Google Play',
   },
 ];

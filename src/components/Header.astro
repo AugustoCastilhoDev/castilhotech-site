@@ -84,10 +84,14 @@ import logoEscuro from '../assets/brand/horizontal-fundo-escuro.svg?url';
     // Ao passar para o layout de desktop, garante o menu fechado
     desktop.addEventListener('change', () => setOpen(false));
 
-    // Borda inferior ao rolar
-    const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
+    // Borda inferior ao rolar: observa um marcador no topo da página
+    // (IntersectionObserver não força cálculo de layout durante a carga)
+    const sentinela = document.querySelector('[data-scroll-sentinel]');
+    if (sentinela) {
+      new IntersectionObserver(([entrada]) => {
+        header.classList.toggle('is-scrolled', !entrada.isIntersecting);
+      }).observe(sentinela);
+    }
   }
 </script>
 
@@ -97,11 +101,23 @@ import logoEscuro from '../assets/brand/horizontal-fundo-escuro.svg?url';
     inset: 0 0 auto 0;
     z-index: 50;
     height: var(--header-h);
+    border-bottom: 1px solid transparent;
+    transition: border-color var(--dur) var(--ease);
+  }
+
+  /*
+   * Fundo e desfoque ficam num pseudo-elemento: um backdrop-filter no próprio
+   * cabeçalho faria o painel do menu (position: fixed) se medir pelo cabeçalho
+   * e não pela tela, cortando o menu no celular.
+   */
+  .site-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
     background: rgb(7 11 20 / 0.92);
     backdrop-filter: saturate(140%) blur(10px);
     -webkit-backdrop-filter: saturate(140%) blur(10px);
-    border-bottom: 1px solid transparent;
-    transition: border-color var(--dur) var(--ease);
   }
 
   .site-header.is-scrolled,
@@ -120,13 +136,12 @@ import logoEscuro from '../assets/brand/horizontal-fundo-escuro.svg?url';
   .site-header__logo {
     display: block;
     flex-shrink: 0;
-    /* compensa o respiro interno do SVG da marca */
-    margin-left: 0;
     border-radius: var(--radius-sm);
   }
 
+  /* 44px: mínimo para a tagline "Soluções Digitais" ficar legível */
   .site-header__logo img {
-    height: 34px;
+    height: 44px;
     width: auto;
   }
 
@@ -161,7 +176,8 @@ import logoEscuro from '../assets/brand/horizontal-fundo-escuro.svg?url';
     top: var(--header-h);
     left: 0;
     right: 0;
-    bottom: 0;
+    height: calc(100vh - var(--header-h));
+    height: calc(100dvh - var(--header-h));
     display: none;
     flex-direction: column;
     gap: var(--space-6);
@@ -208,6 +224,7 @@ import logoEscuro from '../assets/brand/horizontal-fundo-escuro.svg?url';
 
     .site-nav {
       position: static;
+      height: auto;
       display: flex;
       flex-direction: row;
       align-items: center;

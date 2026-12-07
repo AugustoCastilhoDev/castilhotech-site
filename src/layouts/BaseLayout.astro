@@ -3,6 +3,10 @@ import '@fontsource-variable/inter';
 import '@fontsource-variable/space-grotesk';
 import '@fontsource-variable/jetbrains-mono';
 import '../styles/global.css';
+// Arquivos latin das fontes do título e do texto, pré-carregados para o
+// título não mudar de quebra de linha quando a fonte final chega (CLS).
+import fonteTitulo from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
+import fonteTexto from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 
 import { site } from '../config/site';
 import Header from '../components/Header.astro';
@@ -39,6 +43,8 @@ const imageUrl = new URL(image, site.url).href;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" href={fonteTitulo} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fonteTexto} as="font" type="font/woff2" crossorigin />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={canonical} />}
@@ -73,6 +79,7 @@ const imageUrl = new URL(image, site.url).href;
     <slot name="head" />
   </head>
   <body>
+    <div class="scroll-sentinel" data-scroll-sentinel aria-hidden="true"></div>
     <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
     <Header />
     <main id="conteudo" tabindex="-1">

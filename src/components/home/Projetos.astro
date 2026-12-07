@@ -130,11 +130,24 @@ const existe = (src?: string) =>
     text-underline-offset: 3px;
   }
 
-  /* Com um projeto só, o card fica horizontal em vez de solto numa coluna */
-  @media (min-width: 48rem) {
+  /*
+   * Com um projeto só: em telas médias o card fica empilhado e centralizado;
+   * a partir de 64rem fica horizontal. minmax(0, …) impede que a largura
+   * natural da imagem empurre a coluna de texto.
+   */
+  .projetos--unico {
+    max-width: 40rem;
+    margin-inline: auto;
+  }
+
+  @media (min-width: 64rem) {
+    .projetos--unico {
+      max-width: none;
+    }
+
     .projetos--unico .projeto {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
     }
 
     .projetos--unico .projeto__media {
