@@ -1,0 +1,76 @@
+---
+import WhatsAppButton from '../WhatsAppButton.astro';
+---
+
+<section class="chamada theme-dark" aria-labelledby="chamada-titulo">
+  <div class="container">
+    <div class="chamada__box">
+      <div>
+        <h2 id="chamada-titulo" class="chamada__titulo">Vamos conversar sobre o seu negócio?</h2>
+        <p class="chamada__texto">
+          Conte o que está tomando o seu tempo hoje. A Castilho Tech mostra o que dá para
+          resolver com tecnologia e quanto isso custa.
+        </p>
+      </div>
+      <WhatsAppButton size="lg" class="chamada__btn" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .chamada {
+    padding-block: clamp(3rem, 2rem + 4vw, 5rem);
+  }
+
+  .chamada__box {
+    position: relative;
+    display: grid;
+    gap: var(--space-6);
+    align-items: center;
+    padding: clamp(1.75rem, 1rem + 3vw, 3.5rem);
+    background: var(--c-surface-dark);
+    border-radius: var(--radius-lg);
+    isolation: isolate;
+  }
+
+  /* borda fina com o degradê da marca */
+  .chamada__box::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    padding: 1px;
+    border-radius: inherit;
+    background: var(--gradient-brand);
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+
+  .chamada__titulo {
+    font-size: var(--fs-2xl);
+  }
+
+  .chamada__texto {
+    margin-top: var(--space-3);
+    color: var(--c-text-on-dark-muted);
+    font-size: var(--fs-lg);
+    max-width: 38rem;
+  }
+
+  @media (max-width: 29.99rem) {
+    .chamada :global(.chamada__btn) {
+      width: 100%;
+      padding-inline: var(--space-4);
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .chamada__box {
+      grid-template-columns: 1fr auto;
+      gap: var(--space-7);
+    }
+  }
+</style>

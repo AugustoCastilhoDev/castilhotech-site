@@ -1,0 +1,162 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import Icon from '../Icon.astro';
+import { projetos } from '../../data/projetos';
+
+/** Só mostra a imagem se o arquivo já existir em public/; senão, espaço reservado. */
+const existe = (src?: string) =>
+  !!src && fs.existsSync(path.join(process.cwd(), 'public', src.replace(/^\//, '')));
+---
+
+<section id="projetos" class="section theme-light" aria-labelledby="projetos-titulo">
+  <div class="container">
+    <header class="section-header">
+      <span class="eyebrow">Projetos entregues</span>
+      <h2 id="projetos-titulo" class="section-title">Trabalhos feitos para clientes</h2>
+      <p class="section-lead">
+        Alguns dos trabalhos que a Castilho Tech já entregou para clientes.
+      </p>
+    </header>
+
+    <ul class:list={['projetos', projetos.length === 1 && 'projetos--unico']} role="list">
+      {
+        projetos.map((p) => (
+          <li class="projeto">
+            <div class="projeto__media">
+              {existe(p.imagem) ? (
+                <img src={p.imagem} alt={p.alt ?? ''} width="1200" height="900" loading="lazy" decoding="async" />
+              ) : (
+                <div class="projeto__placeholder" role="img" aria-label={p.alt ?? 'Imagem do projeto em breve'}>
+                  <Icon name="document" size={40} strokeWidth={1.25} />
+                </div>
+              )}
+            </div>
+            <div class="projeto__body">
+              <span class="projeto__categoria">{p.categoria}</span>
+              <h3 class="projeto__titulo">{p.titulo}</h3>
+              <p class="projeto__descricao">{p.descricao}</p>
+              {p.link && (
+                <a href={p.link} class="projeto__link" target="_blank" rel="noopener">
+                  Ver projeto<span class="sr-only"> {p.titulo} (abre em nova aba)</span>
+                  <Icon name="arrowUpRight" size={16} />
+                </a>
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .projetos {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .projeto {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--c-bg-light);
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-light);
+  }
+
+  .projeto__media {
+    aspect-ratio: 4 / 3;
+    background: var(--c-surface);
+    border-bottom: 1px solid var(--c-border);
+  }
+
+  .projeto__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .projeto__placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #9aa5b6;
+    background:
+      repeating-linear-gradient(
+        -45deg,
+        transparent 0 14px,
+        rgb(11 18 32 / 0.025) 14px 28px
+      ),
+      var(--c-surface);
+  }
+
+  .projeto__body {
+    padding: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .projeto__categoria {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--c-accent);
+  }
+
+  .projeto__titulo {
+    font-size: var(--fs-xl);
+  }
+
+  .projeto__descricao {
+    color: var(--c-muted);
+  }
+
+  .projeto__link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    margin-top: var(--space-2);
+    min-height: 44px;
+    font-weight: 600;
+    color: var(--c-accent-2);
+    text-underline-offset: 3px;
+  }
+
+  /* Com um projeto só, o card fica horizontal em vez de solto numa coluna */
+  @media (min-width: 48rem) {
+    .projetos--unico .projeto {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .projetos--unico .projeto__media {
+      border-bottom: 0;
+      border-right: 1px solid var(--c-border);
+    }
+
+    .projetos--unico .projeto__body {
+      justify-content: center;
+      padding: var(--space-7);
+    }
+  }
+
+  @media (min-width: 40rem) {
+    .projetos:not(.projetos--unico) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .projetos:not(.projetos--unico) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

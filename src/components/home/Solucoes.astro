@@ -1,0 +1,123 @@
+---
+import Icon from '../Icon.astro';
+import { solucoes } from '../../data/solucoes';
+---
+
+<section id="solucoes" class="section theme-light" aria-labelledby="solucoes-titulo">
+  <div class="container">
+    <header class="section-header">
+      <span class="eyebrow">Soluções</span>
+      <h2 id="solucoes-titulo" class="section-title">
+        O que a Castilho Tech resolve na sua empresa
+      </h2>
+      <p class="section-lead">
+        Cada projeto começa por um problema do dia a dia e termina com uma solução que a sua
+        equipe usa de verdade.
+      </p>
+    </header>
+
+    <ul class="solucoes" role="list">
+      {
+        solucoes.map((s) => (
+          <li class="solucao">
+            <span class="solucao__icon">
+              <Icon name={s.icone} size={26} />
+            </span>
+            <h3 class="solucao__title">{s.titulo}</h3>
+            <p class="solucao__dor">
+              <span class="solucao__label">O problema</span>
+              {s.dor}
+            </p>
+            <p class="solucao__texto">
+              <span class="solucao__label">A solução</span>
+              {s.solucao}
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .solucoes {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .solucao {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius-lg);
+  }
+
+  .solucao__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius);
+    background: #ffffff;
+    border: 1px solid var(--c-border);
+    color: var(--c-accent);
+  }
+
+  .solucao__title {
+    font-size: var(--fs-xl);
+    margin-top: var(--space-2);
+  }
+
+  .solucao__label {
+    display: block;
+    margin-bottom: var(--space-1);
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--c-muted);
+  }
+
+  .solucao__dor {
+    color: var(--c-text-on-light);
+    font-weight: 500;
+  }
+
+  .solucao__texto {
+    color: var(--c-muted);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--c-border);
+  }
+
+  .solucao__texto .solucao__label {
+    color: var(--c-accent);
+  }
+
+  @media (min-width: 40rem) {
+    .solucoes {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  /* 6 colunas: 3 cards na primeira linha, 2 mais largos na segunda */
+  @media (min-width: 64rem) {
+    .solucoes {
+      grid-template-columns: repeat(6, 1fr);
+    }
+
+    .solucao {
+      grid-column: span 2;
+    }
+
+    .solucao:nth-child(4),
+    .solucao:nth-child(5) {
+      grid-column: span 3;
+    }
+  }
+</style>

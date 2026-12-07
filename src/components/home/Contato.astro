@@ -1,0 +1,125 @@
+---
+import Icon from '../Icon.astro';
+import { site } from '../../config/site';
+---
+
+<section id="contato" class="section theme-light theme-light--alt" aria-labelledby="contato-titulo">
+  <div class="container">
+    <header class="section-header section-header--center">
+      <span class="eyebrow">Contato</span>
+      <h2 id="contato-titulo" class="section-title">Fale com a Castilho Tech</h2>
+      <p class="section-lead">
+        O jeito mais rápido é pelo WhatsApp. Se preferir, mande um e-mail.
+      </p>
+    </header>
+
+    <ul class="contatos" role="list">
+      <li>
+        <a class="contato" href={site.whatsapp.link} target="_blank" rel="noopener">
+          <span class="contato__icon"><Icon name="whatsapp" size={26} /></span>
+          <span class="contato__label">WhatsApp</span>
+          <span class="contato__valor">{site.whatsapp.exibicao}</span>
+          <span class="contato__acao">
+            {site.cta.principal}
+            <Icon name="arrowRight" size={16} />
+          </span>
+          <span class="sr-only">(abre em nova aba)</span>
+        </a>
+      </li>
+      <li>
+        <a class="contato" href={`mailto:${site.email}`}>
+          <span class="contato__icon"><Icon name="mail" size={26} /></span>
+          <span class="contato__label">E-mail</span>
+          <span class="contato__valor">{site.email}</span>
+          <span class="contato__acao">
+            Enviar e-mail
+            <Icon name="arrowRight" size={16} />
+          </span>
+        </a>
+      </li>
+      <li>
+        <div class="contato contato--estatico">
+          <span class="contato__icon"><Icon name="pin" size={26} /></span>
+          <span class="contato__label">Cidade</span>
+          <span class="contato__valor">{site.cidadeUf}</span>
+          <span class="contato__acao contato__acao--info">Sede da Castilho Tech</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .contatos {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-4);
+    max-width: 68rem;
+    margin-inline: auto;
+  }
+
+  .contato {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-1);
+    padding: var(--space-5);
+    background: var(--c-bg-light);
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius-lg);
+    text-decoration: none;
+    color: var(--c-text-on-light);
+    transition:
+      border-color var(--dur) var(--ease),
+      transform var(--dur) var(--ease);
+  }
+
+  a.contato:hover {
+    border-color: var(--c-accent);
+    transform: translateY(-2px);
+  }
+
+  .contato__icon {
+    color: var(--c-accent);
+    margin-bottom: var(--space-3);
+  }
+
+  .contato__label {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--c-muted);
+  }
+
+  .contato__valor {
+    font-family: var(--font-heading);
+    font-size: var(--fs-lg);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  .contato__acao {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    margin-top: auto;
+    padding-top: var(--space-4);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--c-accent);
+  }
+
+  .contato__acao--info {
+    font-weight: 500;
+    color: var(--c-muted);
+  }
+
+  @media (min-width: 48rem) {
+    .contatos {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

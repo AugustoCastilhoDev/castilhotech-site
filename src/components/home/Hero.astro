@@ -1,0 +1,178 @@
+---
+import WhatsAppButton from '../WhatsAppButton.astro';
+import Icon from '../Icon.astro';
+
+const resultados = [
+  'Gestão organizada em um só lugar',
+  'Menos tarefas manuais e retrabalho',
+  'Mais clientes chegando até você',
+];
+---
+
+<section class="hero theme-dark" aria-labelledby="hero-titulo">
+  <div class="container hero__inner">
+    <div class="hero__content">
+      <span class="eyebrow">Para pequenas e médias empresas</span>
+      <h1 id="hero-titulo" class="hero__title">
+        Tecnologia que resolve os problemas reais do seu negócio.
+      </h1>
+      <p class="hero__lead">
+        A Castilho Tech cria sistemas, sites e automações sob medida para pequenas e médias
+        empresas organizarem a gestão, economizarem tempo e venderem mais.
+      </p>
+      <div class="hero__actions">
+        <WhatsAppButton size="lg" />
+        <a href="#produtos" class="btn btn--secondary btn--lg">Conheça nossos produtos</a>
+      </div>
+    </div>
+
+    <div class="hero__panel" aria-hidden="true">
+      <div class="hero__panel-bar">
+        <span></span><span></span><span></span>
+        <code>resultado.do.cliente</code>
+      </div>
+      <ul class="hero__panel-list" role="list">
+        {
+          resultados.map((r) => (
+            <li>
+              <span class="hero__check">
+                <Icon name="check" size={18} strokeWidth={2.25} />
+              </span>
+              {r}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(3.5rem, 2rem + 6vw, 7.5rem) clamp(4rem, 2.5rem + 6vw, 8rem);
+  }
+
+  /* textura sutil de grade, sem excesso de degradê */
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgb(238 242 247 / 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(238 242 247 / 0.035) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 80% 70% at 70% 30%, #000 30%, transparent 75%);
+    pointer-events: none;
+  }
+
+  .hero__inner {
+    position: relative;
+    display: grid;
+    gap: var(--space-7);
+    align-items: center;
+  }
+
+  .hero__title {
+    font-size: var(--fs-3xl);
+    margin-top: var(--space-4);
+    max-width: 21ch;
+  }
+
+  .hero__lead {
+    margin-top: var(--space-5);
+    font-size: var(--fs-lg);
+    color: var(--c-text-on-dark-muted);
+    max-width: 36rem;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+  }
+
+  @media (max-width: 29.99rem) {
+    .hero__actions :global(.btn) {
+      width: 100%;
+    }
+  }
+
+  /* Painel ilustrativo */
+  .hero__panel {
+    background: var(--c-surface-dark);
+    border: 1px solid var(--c-border-dark);
+    border-radius: var(--radius-lg);
+    padding: var(--space-5);
+    box-shadow: 0 24px 60px rgb(0 0 0 / 0.35);
+  }
+
+  .hero__panel-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding-bottom: var(--space-4);
+    margin-bottom: var(--space-4);
+    border-bottom: 1px solid var(--c-border-dark);
+  }
+
+  .hero__panel-bar span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--c-border-dark);
+  }
+
+  .hero__panel-bar code {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    color: var(--c-text-on-dark-muted);
+  }
+
+  .hero__panel-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .hero__panel-list li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    background: var(--c-surface-dark-2);
+    border: 1px solid var(--c-border-dark);
+    border-radius: var(--radius);
+    font-weight: 500;
+  }
+
+  .hero__check {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    color: var(--c-bg-dark);
+    background: var(--gradient-brand);
+  }
+
+  /* No celular o painel ilustrativo sai, para as soluções aparecerem antes */
+  @media (max-width: 47.99rem) {
+    .hero__panel {
+      display: none;
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .hero__inner {
+      grid-template-columns: 1.4fr 1fr;
+      gap: var(--space-8);
+    }
+  }
+</style>

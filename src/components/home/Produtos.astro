@@ -1,0 +1,131 @@
+---
+import Icon from '../Icon.astro';
+import { produtos } from '../../data/produtos';
+---
+
+<section id="produtos" class="section theme-dark" aria-labelledby="produtos-titulo">
+  <div class="container">
+    <header class="section-header">
+      <span class="eyebrow">Nossos produtos</span>
+      <h2 id="produtos-titulo" class="section-title">Software próprio, publicado e funcionando</h2>
+      <p class="section-lead">
+        Além dos projetos sob medida, a Castilho Tech desenvolve e mantém produtos próprios. É a
+        mesma experiência que chega aos projetos de cada cliente.
+      </p>
+    </header>
+
+    <ul class="produtos" role="list">
+      {
+        produtos.map((p) => (
+          <li class="produto">
+            <div class="produto__head">
+              <h3 class="produto__nome">{p.nome}</h3>
+              {p.selo && <span class="produto__selo">{p.selo}</span>}
+            </div>
+            <p class="produto__slogan">{p.slogan}</p>
+            <p class="produto__descricao">{p.descricao}</p>
+            <div class="produto__publico">
+              <span class="produto__label">Para quem é</span>
+              <p>{p.publico}</p>
+            </div>
+            <a href={p.url} class="btn btn--secondary produto__cta" target="_blank" rel="noopener">
+              Conhecer<span class="sr-only"> o {p.nome} (abre em nova aba)</span>
+              <Icon name="arrowUpRight" size={18} />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .produtos {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .produto {
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-5);
+    background: var(--c-surface-dark);
+    border: 1px solid var(--c-border-dark);
+    border-radius: var(--radius-lg);
+    transition: border-color var(--dur) var(--ease);
+  }
+
+  .produto:hover {
+    border-color: #2b3b58;
+  }
+
+  .produto__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+  }
+
+  .produto__selo {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    line-height: 1.3;
+    padding: 0.3rem 0.6rem;
+    border: 1px solid rgb(46 230 166 / 0.4);
+    border-radius: 999px;
+    color: var(--c-green);
+    text-align: center;
+  }
+
+  .produto__nome {
+    font-size: var(--fs-2xl);
+  }
+
+  .produto__slogan {
+    margin-top: var(--space-1);
+    font-weight: 500;
+    color: var(--c-blue);
+  }
+
+  .produto__descricao {
+    margin-top: var(--space-4);
+    color: var(--c-text-on-dark-muted);
+  }
+
+  .produto__publico {
+    margin-top: var(--space-5);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--c-border-dark);
+    font-size: var(--fs-sm);
+    color: var(--c-text-on-dark);
+  }
+
+  .produto__label {
+    display: block;
+    margin-bottom: var(--space-1);
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--c-green);
+  }
+
+  .produto__cta {
+    margin-top: auto;
+    align-self: flex-start;
+  }
+
+  .produto__publico {
+    margin-bottom: var(--space-5);
+  }
+
+  @media (min-width: 60rem) {
+    .produtos {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>
