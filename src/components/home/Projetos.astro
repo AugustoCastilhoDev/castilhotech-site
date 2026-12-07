@@ -34,6 +34,8 @@ const unico = itens.length === 1;
 {
   itens.length > 0 && (
     <section id="projetos" class="section theme-dark theme-dark--alt" aria-labelledby="projetos-titulo">
+  <div class="luz luz--azul projetos__luz" aria-hidden="true"></div>
+
       <div class="container">
         <SectionHeader id="projetos-titulo" num="03" eyebrow={t.eyebrow} titulo={t.titulo} lead={t.lead} />
 
@@ -180,5 +182,10 @@ const unico = itens.length === 1;
       justify-content: center;
       padding: var(--space-7);
     }
+  }
+
+  .projetos__luz {
+    top: 15%;
+    left: -30%;
   }
 </style>

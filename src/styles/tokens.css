@@ -43,6 +43,8 @@
   --c-green-glow: rgb(46 230 166 / 0.35); /* brilho de botões e marcadores */
   --c-green-soft: rgb(46 230 166 / 0.1); /* fundo de ícones e selos */
   --c-blue-soft: rgb(59 156 255 / 0.1);
+  --c-glass-border: rgb(148 172 214 / 0.14); /* borda dos cards de vidro */
+  --c-glass-highlight: rgb(255 255 255 / 0.05); /* reflexo no topo do vidro */
 
   /* Degradê da marca (usar com moderação) */
   --gradient-brand: linear-gradient(135deg, var(--c-green) 0%, var(--c-blue) 100%);
@@ -80,8 +82,8 @@
 
   /* Raios e sombras */
   --radius-sm: 4px;
-  --radius: 8px;
-  --radius-lg: 12px;
+  --radius: 10px;
+  --radius-lg: 18px;
   --shadow-light: 0 1px 2px rgb(11 18 32 / 0.06), 0 8px 24px rgb(11 18 32 / 0.06);
 
   /* Movimento */

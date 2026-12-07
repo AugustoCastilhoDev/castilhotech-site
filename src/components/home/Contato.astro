@@ -8,6 +8,8 @@ const t = secoes.contato;
 ---
 
 <section id="contato" class="section theme-dark" aria-labelledby="contato-titulo">
+  <div class="luz luz--verde contato__luz" aria-hidden="true"></div>
+
   <div class="container">
     <SectionHeader id="contato-titulo" num="07" eyebrow={t.eyebrow} titulo={t.titulo} lead={t.lead} center />
 
@@ -113,5 +115,11 @@ const t = secoes.contato;
     .contatos {
       grid-template-columns: repeat(3, 1fr);
     }
+  }
+
+  .contato__luz {
+    top: 10%;
+    left: 50%;
+    translate: -50% 0;
   }
 </style>

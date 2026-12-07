@@ -11,8 +11,10 @@ export const hero = {
   subtitulo:
     'A Castilho Tech desenvolve sistemas de gestão, sites e automações sob medida para pequenas e médias empresas. Primeiro entende como o seu negócio funciona; depois entrega a solução que a sua equipe vai usar.',
   botaoSecundario: 'Conheça nossos produtos',
-  /** Painel ilustrativo ao lado do título (só aparece em telas largas). */
-  painelRotulo: 'resultados',
+  /** Texto alternativo da ilustração ao lado do título. */
+  imagemAlt:
+    'Ilustração de um notebook com painel de gestão, um celular com conversa e um cubo de dados conectados por linhas de luz verde e azul',
+  /** Selos que flutuam sobre a ilustração (só em telas largas). */
   resultados: [
     'Gestão organizada em um só lugar',
     'Menos tarefas manuais e retrabalho',

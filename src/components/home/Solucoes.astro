@@ -9,6 +9,8 @@ const t = secoes.solucoes;
 ---
 
 <section id="solucoes" class="section theme-dark theme-dark--alt" aria-labelledby="solucoes-titulo">
+  <div class="luz luz--azul solucoes__luz" aria-hidden="true"></div>
+
   <div class="container">
     <SectionHeader id="solucoes-titulo" num="01" eyebrow={t.eyebrow} titulo={t.titulo} lead={t.lead} />
 
@@ -130,5 +132,10 @@ const t = secoes.solucoes;
     .solucao:nth-child(3n + 1):last-child {
       grid-column: 1 / -1;
     }
+  }
+
+  .solucoes__luz {
+    top: -10%;
+    right: -25%;
   }
 </style>

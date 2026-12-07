@@ -39,8 +39,8 @@ export const site = {
   resumo: 'Sistemas, sites e automações sob medida para pequenas e médias empresas.',
 
   instagram: {
-    usuario: '@castilho_digital',
-    link: 'https://www.instagram.com/castilho_digital/',
+    usuario: '@castilho_tech',
+    link: 'https://www.instagram.com/castilho_tech/',
   },
 
   whatsapp: {

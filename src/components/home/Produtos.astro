@@ -1,36 +1,79 @@
 ---
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import Icon from '../Icon.astro';
 import SectionHeader from '../SectionHeader.astro';
 import { produtos } from '../../data/produtos';
 import { secoes } from '../../data/textos';
 
 const t = secoes.produtos;
+
+// Capturas de tela de src/assets/produtos/, indexadas pelo nome do arquivo
+const arquivos = import.meta.glob<{ default: ImageMetadata }>(
+  '/src/assets/produtos/*.{jpg,jpeg,png,webp}',
+  { eager: true },
+);
+const telas = new Map(
+  Object.entries(arquivos).map(([caminho, mod]) => [caminho.split('/').pop()!, mod.default]),
+);
+
+const itens = produtos.map((p) => {
+  const img = p.tela ? telas.get(p.tela.arquivo) : undefined;
+  if (p.tela && !img) {
+    console.warn(`[produtos] Tela "${p.tela.arquivo}" não encontrada em src/assets/produtos/.`);
+  }
+  return { ...p, img };
+});
 ---
 
 <section id="produtos" class="section theme-dark bg-grid" aria-labelledby="produtos-titulo">
+  <div class="luz luz--verde produtos__luz-1" aria-hidden="true"></div>
+  <div class="luz luz--azul produtos__luz-2" aria-hidden="true"></div>
+
   <div class="container">
     <SectionHeader id="produtos-titulo" num="02" eyebrow={t.eyebrow} titulo={t.titulo} lead={t.lead} />
 
     <ul class="produtos" role="list">
       {
-        produtos.map((p, i) => (
+        itens.map((p) => (
           <li class="produto card card--interativo">
-            <span class="produto__idx rotulo" aria-hidden="true">
-              produto_{String(i + 1).padStart(2, '0')}
-            </span>
-            <h3 class="produto__nome">{p.nome}</h3>
-            <p class="produto__slogan">{p.slogan}</p>
-            <p class="produto__descricao">{p.descricao}</p>
-            <div class="produto__publico">
-              <span class="produto__label rotulo">Para quem é</span>
-              <p>{p.publico}</p>
-            </div>
-            <div class="produto__acoes">
-              <a href={p.url} class="btn btn--secondary" target="_blank" rel="noopener">
-                Conhecer<span class="sr-only"> o {p.nome} (abre em nova aba)</span>
-                <Icon name="arrowUpRight" size={18} />
-              </a>
-              {p.selo && <span class="produto__selo rotulo">{p.selo}</span>}
+            {p.img && p.tela && (
+              <div class:list={['produto__tela', `produto__tela--${p.tela.moldura}`]}>
+                <div class="produto__moldura">
+                  {p.tela.moldura === 'navegador' && (
+                    <span class="produto__barra" aria-hidden="true">
+                      <span />
+                      <span />
+                      <span />
+                    </span>
+                  )}
+                  <Picture
+                    src={p.img}
+                    alt={p.tela.alt}
+                    formats={['avif', 'webp']}
+                    widths={p.tela.moldura === 'celular' ? [200, 300, 400] : [400, 640, 800]}
+                    sizes={p.tela.moldura === 'celular' ? '10rem' : '(min-width: 60rem) 22rem, (min-width: 40rem) 36rem, 90vw'}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </div>
+            )}
+            <div class="produto__corpo">
+              <h3 class="produto__nome">{p.nome}</h3>
+              <p class="produto__slogan">{p.slogan}</p>
+              <p class="produto__descricao">{p.descricao}</p>
+              <div class="produto__publico">
+                <span class="produto__label rotulo">Para quem é</span>
+                <p>{p.publico}</p>
+              </div>
+              <div class="produto__acoes">
+                <a href={p.url} class="btn btn--secondary" target="_blank" rel="noopener">
+                  Conhecer<span class="sr-only"> o {p.nome} (abre em nova aba)</span>
+                  <Icon name="arrowUpRight" size={18} />
+                </a>
+                {p.selo && <span class="produto__selo rotulo">{p.selo}</span>}
+              </div>
             </div>
           </li>
         ))
@@ -40,20 +83,101 @@ const t = secoes.produtos;
 </section>
 
 <style>
+  .produtos__luz-1 {
+    top: 20%;
+    left: 50%;
+    translate: -50% 0;
+  }
+
+  .produtos__luz-2 {
+    top: -20%;
+    right: -25%;
+  }
+
   .produtos {
     display: grid;
-    gap: var(--space-4);
+    gap: var(--space-5);
   }
 
   .produto {
     display: flex;
     flex-direction: column;
-    padding: var(--space-5);
+    overflow: hidden;
   }
 
-  .produto__idx {
-    color: var(--c-blue);
-    margin-bottom: var(--space-3);
+  /* ---------- Tela do produto ---------- */
+  .produto__tela {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: var(--space-5) var(--space-5) 0;
+    overflow: hidden;
+    border-bottom: 1px solid var(--c-glass-border);
+    background:
+      radial-gradient(ellipse 70% 80% at 50% 100%, rgb(46 230 166 / 0.16), transparent 70%),
+      radial-gradient(ellipse 60% 60% at 80% 0%, rgb(59 156 255 / 0.14), transparent 70%),
+      var(--c-bg-dark);
+  }
+
+  .produto__moldura {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid rgb(148 172 214 / 0.22);
+    border-bottom: 0;
+    border-radius: var(--radius) var(--radius) 0 0;
+    box-shadow: 0 -10px 40px -10px rgb(46 230 166 / 0.25);
+    transition: transform 400ms var(--ease);
+  }
+
+  .produto:hover .produto__moldura {
+    transform: translateY(-4px);
+  }
+
+  .produto__moldura :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Barra de navegador com os três pontos */
+  .produto__barra {
+    display: flex;
+    gap: 5px;
+    padding: 7px 10px;
+    background: #111a2b;
+    border-bottom: 1px solid rgb(148 172 214 / 0.14);
+  }
+
+  .produto__barra span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgb(148 172 214 / 0.35);
+  }
+
+  /* Celular: aparelho estreito, centralizado e cortado na base */
+  .produto__tela--celular .produto__moldura {
+    width: 46%;
+    max-width: 11rem;
+    border-width: 5px 5px 0;
+    border-color: #1b2538;
+    border-radius: 22px 22px 0 0;
+  }
+
+  /* A captura vertical é mais alta que o espaço: mostra só o topo */
+  .produto__tela--celular {
+    align-items: flex-start;
+  }
+
+  /* ---------- Texto ---------- */
+  .produto__corpo {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: var(--space-5);
   }
 
   .produto__nome {
@@ -100,6 +224,13 @@ const t = secoes.produtos;
     background: var(--c-green-soft);
     color: var(--c-green);
     letter-spacing: 0.04em;
+  }
+
+  @media (min-width: 40rem) and (max-width: 59.99rem) {
+    .produtos {
+      max-width: 40rem;
+      margin-inline: auto;
+    }
   }
 
   @media (min-width: 60rem) {

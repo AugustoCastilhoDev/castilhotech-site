@@ -14,6 +14,8 @@ const negrito = (texto: string) =>
 ---
 
 <section id="por-que" class="section theme-dark theme-dark--alt" aria-labelledby="porque-titulo">
+  <div class="luz luz--verde porque__luz" aria-hidden="true"></div>
+
   <div class="container">
     <SectionHeader id="porque-titulo" num="05" eyebrow={t.eyebrow} titulo={t.titulo} />
 
@@ -101,5 +103,10 @@ const negrito = (texto: string) =>
     .porque {
       grid-template-columns: 1.15fr 1fr;
     }
+  }
+
+  .porque__luz {
+    bottom: -30%;
+    right: -20%;
   }
 </style>

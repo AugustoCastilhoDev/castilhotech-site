@@ -26,9 +26,13 @@ import { chamadaFinal } from '../../data/textos';
     gap: var(--space-6);
     align-items: center;
     padding: clamp(1.75rem, 1rem + 3vw, 3.5rem);
-    background: var(--c-bg-dark);
+    background:
+      radial-gradient(ellipse 60% 120% at 100% 50%, rgb(46 230 166 / 0.12), transparent 70%),
+      radial-gradient(ellipse 50% 100% at 0% 0%, rgb(59 156 255 / 0.1), transparent 70%),
+      var(--c-bg-dark);
     border-radius: var(--radius-lg);
     overflow: hidden;
+    box-shadow: 0 30px 80px -30px rgb(46 230 166 / 0.3);
   }
 
   /* Grade preenchendo a caixa inteira */
