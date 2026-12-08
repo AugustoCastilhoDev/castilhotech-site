@@ -1,13 +1,13 @@
 ---
 import { site, navegacao } from '../config/site';
 import Icon from './Icon.astro';
-import logoEscuro from '../assets/brand/horizontal-fundo-escuro.svg';
+import LogoMarca from './LogoMarca.astro';
 ---
 
 <header class="site-header theme-dark" data-header>
   <div class="container site-header__inner">
-    <a href="/" class="site-header__logo" aria-label={`${site.marca} — página inicial`}>
-      <img src={logoEscuro.src} alt="" width={logoEscuro.width} height={logoEscuro.height} />
+    <a href="/" class="site-header__logo" aria-label={`${site.marca} — início`}>
+      <LogoMarca />
     </a>
 
     <button
@@ -164,15 +164,11 @@ import logoEscuro from '../assets/brand/horizontal-fundo-escuro.svg';
   }
 
   .site-header__logo {
-    display: block;
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
     flex-shrink: 0;
     border-radius: var(--radius-sm);
-  }
-
-  /* 44px: mínimo para a tagline "Soluções Digitais" ficar legível */
-  .site-header__logo img {
-    height: 44px;
-    width: auto;
   }
 
   /* ---------- Botão do menu (celular) ---------- */

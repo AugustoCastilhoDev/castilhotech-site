@@ -1,0 +1,74 @@
+---
+/*
+ * Logo do cabeçalho: símbolo da torre + "Castilho Tech", sem a tagline.
+ * O símbolo é o mesmo de src/assets/brand/simbolo-fundo-escuro.svg, com o
+ * viewBox recortado à área desenhada (sem distorcer). O texto é HTML, na
+ * fonte da marca, para ficar nítido em qualquer tamanho.
+ */
+---
+
+<span class="logo-marca">
+  <svg
+    class="logo-marca__simbolo"
+    viewBox="22 24 76 90"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <defs>
+      <linearGradient id="logo-marca-g" gradientUnits="userSpaceOnUse" x1="30" y1="30" x2="90" y2="106">
+        <stop offset="0" stop-color="#2EE6A6" />
+        <stop offset="1" stop-color="#3B9CFF" />
+      </linearGradient>
+    </defs>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M30 106 V32 H42 V44 H54 V32 H66 V44 H78 V32 H90 V106 Z" stroke="url(#logo-marca-g)" stroke-width="8" />
+      <path d="M48 66 L40 75 L48 84 M72 66 L80 75 L72 84" stroke="url(#logo-marca-g)" stroke-width="6.5" />
+      <path d="M63 62 L57 88" stroke="#2EE6A6" stroke-width="6.5" />
+    </g>
+  </svg>
+  <span class="logo-marca__texto"><span class="logo-marca__nome">Castilho</span> <span class="logo-marca__tech">Tech</span></span>
+</span>
+
+<style>
+  .logo-marca {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    line-height: 1;
+  }
+
+  .logo-marca__simbolo {
+    display: block;
+    height: 34px;
+    width: auto;
+    aspect-ratio: 76 / 90;
+    flex-shrink: 0;
+  }
+
+  .logo-marca__texto {
+    font-family: var(--font-heading);
+    font-size: 19px;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+
+  .logo-marca__nome {
+    font-weight: 700;
+    color: #eef2f7;
+  }
+
+  .logo-marca__tech {
+    font-weight: 400;
+    color: #2ee6a6;
+  }
+
+  @media (min-width: 48rem) {
+    .logo-marca__simbolo {
+      height: 40px;
+    }
+
+    .logo-marca__texto {
+      font-size: 22px;
+    }
+  }
+</style>

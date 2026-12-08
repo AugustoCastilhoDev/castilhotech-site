@@ -16,7 +16,7 @@ const [antes, depois] = temDestaque ? hero.titulo.split(hero.tituloDestaque) : [
 
   <div class="container hero__inner">
     <div class="hero__content">
-      <span class="eyebrow">{hero.eyebrow}</span>
+      <span class="eyebrow hero__eyebrow">{hero.eyebrow}</span>
       <h1 id="hero-titulo" class="hero__title">
         {antes}{temDestaque && <span class="hero__destaque">{hero.tituloDestaque}</span>}{depois}
       </h1>
@@ -60,6 +60,23 @@ const [antes, depois] = temDestaque ? hero.titulo.split(hero.tituloDestaque) : [
 </section>
 
 <style>
+  /* O selo cabe em uma linha a partir de 360px: abaixo de 30rem o
+     espaçamento entre letras e o traço ficam um pouco menores. */
+  .hero__eyebrow {
+    white-space: nowrap;
+  }
+
+  @media (max-width: 29.99rem) {
+    .hero__eyebrow {
+      gap: var(--space-2);
+      letter-spacing: 0.01em;
+    }
+
+    .hero__eyebrow::before {
+      width: 1rem;
+    }
+  }
+
   .hero {
     position: relative;
     isolation: isolate;

@@ -4,7 +4,7 @@
  * ficam em arquivos próprios nesta mesma pasta.
  */
 export const hero = {
-  eyebrow: 'Nascida de mais de 10 anos de rotina administrativa e fiscal',
+  eyebrow: 'Mais de 10 anos de vivência em gestão',
   titulo: 'Sua empresa organizada, com menos retrabalho e mais tempo para vender.',
   /** Trecho do título que aparece em verde (precisa existir no título). */
   tituloDestaque: 'menos retrabalho',
